@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "node scripts/check-links.mjs && node scripts/check-anchors.mjs",
     "port": "node scripts/port.mjs"
   },
   "dependencies": {

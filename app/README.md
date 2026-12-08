@@ -39,7 +39,15 @@ npm install
 npm run dev       # http://localhost:4321
 npm run build     # hasil di dist/
 npm run preview   # cek hasil build
+npm run check     # cek tautan internal + anchor di dist/
 ```
+
+Tautan internal sengaja ditulis absolut dari root (`/x/`, `/x/proyek/`,
+`/x/#karya`), bukan `./` atau `../`. Alasannya: halaman punya kedalaman
+berbeda (`/x/` satu tingkat, `/x/proyek/` dua tingkat), dan tautan relatif akan
+pecah di salah satunya. Bar pemilih desain menghitung alamatnya dari lokasi
+`/review.js`, jadi tetap benar di halaman mana pun. `npm run check` menjaga ini
+supaya tidak diam-diam rusak lagi.
 
 ## Deploy ke Vercel
 

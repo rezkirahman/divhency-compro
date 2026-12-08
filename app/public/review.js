@@ -8,10 +8,15 @@
 
   var script = document.currentScript;
   if (!script) return;
+  /* Akar situs dihitung dari lokasi skrip ini, bukan dari halaman yang dibuka.
+     Dengan begitu tautan tetap benar di halaman sedalam apa pun. */
   var root = new URL('../', script.src);
   var here = new URL(location.href);
   var rel = here.pathname.slice(root.pathname.length);
   var currentDir = rel.split('/')[0];
+  var designAt = function (id) {
+    return new URL(id + '/', root).href;
+  };
 
   var bar = document.createElement('div');
   bar.className = 'reviewbar';
@@ -33,7 +38,7 @@
   var active = null;
   dirs.forEach(function (d) {
     var a = document.createElement('a');
-    a.href = '../' + d.id + '/';
+    a.href = designAt(d.id);
     a.setAttribute('aria-current', d.id === currentDir ? 'true' : 'false');
     var b = document.createElement('b');
     b.textContent = d.id.toUpperCase() + ' — ' + d.name;
@@ -48,7 +53,7 @@
 
   var home = document.createElement('a');
   home.className = 'rb-home';
-  home.href = '../';
+  home.href = root.href;
   home.textContent = 'Semua desain';
   inner.appendChild(home);
 
