@@ -123,6 +123,7 @@ import Layout from '../../layouts/Z.astro';
   var chips = document.querySelectorAll('.chip');
   var cards = document.querySelectorAll('.card');
   var count = document.getElementById('count');
+  var grid = document.querySelector('.grid');
   function apply(cat) {
     var shown = 0;
     cards.forEach(function (c) {
@@ -132,11 +133,21 @@ import Layout from '../../layouts/Z.astro';
     });
     count.textContent = shown + ' item';
     chips.forEach(function (b) { b.classList.toggle('is-on', b.dataset.filter === cat); });
+
+    /* Kartu yang baru tampil dijalankan ulang animasinya, bukan hanya muncul
+       mendadak. Kelas dilepas lagi supaya animasi masuk saat scroll kembali
+       memakai jalur normal. */
+    if (grid) {
+      grid.classList.remove('is-filtering');
+      void grid.offsetWidth;
+      grid.classList.add('is-filtering');
+      clearTimeout(apply.t);
+      apply.t = setTimeout(function () { grid.classList.remove('is-filtering'); }, 320);
+    }
   }
   chips.forEach(function (b) {
     b.addEventListener('click', function () { apply(b.dataset.filter); });
   });
-  apply('all');
 })();
 </script>
 </Layout>

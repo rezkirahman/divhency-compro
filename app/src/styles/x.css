@@ -336,3 +336,95 @@ input[type="range"] { width: 100%; accent-color: var(--ink); height: 28px; }
   .check { grid-template-columns: minmax(0, 1fr); }
   .gallery-2 { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ── gerak: X ──
+   Nada: cepat dan terukur. Jarak pendek, tanpa easing mewah.
+   Semua efek di bawah hanya jalan di peramban yang mendukung animasi
+   berbasis scroll (animation-timeline). Yang tidak mendukung melihat
+   halaman statis yang utuh: tidak ada konten yang disembunyikan. */
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes x-in {
+      from { opacity: 0; translate: 0 18px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes x-plate {
+      from { scale: 1.06; }
+      to { scale: 1; }
+    }
+
+    .sec-head,
+    .caps-list li,
+    .card,
+    .calc,
+    .faq details,
+    .cta-inner,
+    .page-head,
+    .case-facts,
+    .plate,
+    .two-col > *,
+    .installed,
+    .rates,
+    .cta-band,
+    .related {
+      animation: x-in linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 52%;
+    }
+
+    /* masuk berurutan, 7% per anak, supaya tidak menabrak */
+    .caps-list li:nth-child(2), .card:nth-child(2), .two-col > *:nth-child(2) { animation-range: entry 11% entry 59%; }
+    .caps-list li:nth-child(3), .card:nth-child(3), .two-col > *:nth-child(3) { animation-range: entry 18% entry 66%; }
+    .caps-list li:nth-child(4), .card:nth-child(4) { animation-range: entry 25% entry 73%; }
+    .card:nth-child(5) { animation-range: entry 32% entry 80%; }
+
+    .card img,
+    .hero-plate img,
+    .plate img,
+    .gallery-2 img {
+      animation: x-plate linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 30%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .nav::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px 0;
+      height: 18px;
+      pointer-events: none;
+      background: linear-gradient(to bottom, oklch(24% 0.02 90 / 0.09), transparent);
+      opacity: 0;
+      animation: x-nav linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 140px;
+    }
+    @keyframes x-nav { to { opacity: 1; } }
+  }
+}
+
+/* buka-tutup FAQ: hanya beranimasi di peramban yang mendukung
+   ::details-content. Di peramban lain jawaban muncul langsung. */
+@supports selector(::details-content) {
+  .faq details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .faq details:not([open])::details-content { block-size: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq details::details-content {
+      transition: block-size 240ms cubic-bezier(0.2, 0.8, 0.2, 1), content-visibility 240ms allow-discrete;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}

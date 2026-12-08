@@ -246,3 +246,64 @@ select {
 select:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 input[type="range"] { width: 100%; accent-color: var(--ink); height: 26px; }
 @media (max-width: 560px) { .field-row { grid-template-columns: minmax(0, 1fr); } }
+/* ── gerak: Z ──
+   Nada: mekanis, seperti kartu karton yang digeser di atas meja.
+   Gerak masuk memakai properti translate, gerak hover memakai transform,
+   supaya keduanya tidak saling menimpa. Peramban tanpa animasi scroll
+   hanya melihat katalog yang diam dan tetap utuh. */
+.chip { transition: background-color 120ms linear, transform 90ms linear, box-shadow 90ms linear; }
+.chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+.chip:active { transform: translate(1px, 1px); box-shadow: none; }
+
+.card { transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+
+.price { transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.card:hover .price { transform: translate(0, -2px); }
+
+.go { transition: background-color 120ms linear, transform 120ms linear; }
+.go:hover { transform: translate(2px, 0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes z-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+    .card,
+    .compare h2,
+    .detail-head,
+    .detail-plate,
+    .spec-table,
+    .detail-body,
+    .detail-gallery,
+    .buy,
+    .more h2,
+    .calc-form,
+    .calc-out {
+      animation: z-in linear both;
+      animation-timeline: view();
+      animation-range: entry 6% entry 58%;
+    }
+    .card:nth-child(2) { animation-range: entry 12% entry 64%; }
+    .card:nth-child(3) { animation-range: entry 18% entry 70%; }
+    .card:nth-child(4) { animation-range: entry 24% entry 76%; }
+    .card:nth-child(5) { animation-range: entry 30% entry 82%; }
+    .card:nth-child(6) { animation-range: entry 36% entry 88%; }
+    .detail-gallery figure:nth-child(2) { animation-range: entry 13% entry 65%; }
+
+    @keyframes z-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+    .detail-plate img,
+    .detail-gallery img {
+      animation: z-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 72%;
+    }
+  }
+
+  /* kartu yang muncul lagi setelah disaring: langkah pendek, bukan reveal scroll */
+  @keyframes z-pop { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+  .grid.is-filtering .card { animation: z-pop 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover, .chip:hover, .chip:active, .go:hover, .card:hover .price { transform: none; box-shadow: none; }
+}

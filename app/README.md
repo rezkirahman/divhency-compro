@@ -49,6 +49,60 @@ pecah di salah satunya. Bar pemilih desain menghitung alamatnya dari lokasi
 `/review.js`, jadi tetap benar di halaman mana pun. `npm run check` menjaga ini
 supaya tidak diam-diam rusak lagi.
 
+## Gerak
+
+Semua animasi ditulis dengan CSS, tanpa pustaka dan tanpa JavaScript tambahan.
+Dua mekanismenya:
+
+- **Animasi berbasis scroll** (`animation-timeline: view()`) untuk elemen yang
+  masuk layar, dan `scroll(root block)` untuk bar yang menempel (nav X yang
+  mendapat bayangan, garis kemajuan Y).
+- **Transisi biasa** untuk hover dan tekan: tombol X turun 1px, kartu Z
+  bergeser 3px dengan bayangan keras, chip Z tertekan.
+
+Prinsipnya:
+
+1. **Progressive enhancement.** Semua aturan disembunyikan di dalam
+   `@supports ((animation-timeline: view()) and (animation-range: entry))` dan
+   `@media (prefers-reduced-motion: no-preference)`. Peramban yang tidak
+   mendukung animasi scroll tidak melihat apa pun yang setengah jadi: halaman
+   tampil utuh dan diam, bukan kosong.
+2. **Hanya properti murah.** `opacity`, `translate`, `scale`, `transform`,
+   `clip-path`. Tidak ada animasi `width`, `height`, `top`, atau `left`.
+3. **Tidak membajak scroll.** Tidak ada `scroll-jacking`, tidak ada animasi yang
+   menahan posisi gulir. Pengguna tetap mengendalikan halaman.
+4. **Hormati `prefers-reduced-motion`.** Semua gerak mati, konten tetap terlihat
+   penuh. Saringan katalog tetap berfungsi, hanya tanpa animasi.
+5. **Kedalaman berbeda, gerak berbeda.** X cepat (jarak 18px, agresif pada
+   angka), Y lambat dan besar (satu gerakan per layar, mask judul 1 detik),
+   Z mekanis (kartu bergeser seperti karton, tanpa easing lembut).
+6. **Pindah desain punya transisi.** `@view-transition { navigation: auto }`
+   membuat navigasi X ke Y memudar dan naik 8px, bukan kedip putih. Ini
+   View Transitions lintas dokumen, jadi hanya berlaku di peramban yang
+   mendukung; sisanya navigasi biasa.
+
+Berkas gerak ada di bagian bawah tiap `src/styles/*.css`, dan saringan katalog
+ditangani skrip kecil di `src/pages/z/index.astro`.
+
+Cek gerak sungguhan (butuh dev server jalan):
+
+```powershell
+npm run dev            # di satu terminal
+npm run check:motion   # di terminal lain
+```
+
+Skrip itu membuka peramban headless lewat DevTools Protocol, menggulir setiap
+halaman, lalu memastikan elemen benar-benar berubah dari transparan ke terlihat.
+Gunakan `$env:REDUCED="1"` untuk menguji jalur `prefers-reduced-motion`.
+
+Rujukan yang dipakai:
+
+- [Scroll entry and exit effects](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects) — pola `animation-timeline: view()` dengan `@supports` dan fallback.
+- [Scroll-driven animation timelines, MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines) — nama timeline dan `animation-range`.
+- [Animated accordions with details and modern CSS](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/accordion) — `::details-content`, `interpolate-size`, `transition-behavior`.
+- [@view-transition, MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition) — transisi antar halaman.
+- [Depth Scroll Effects, Codrops](https://github.com/codrops/DepthScrollEffects) — acuan gerak kedalaman foto pada arah Y.
+
 ## Deploy ke Vercel
 
 Lewat dashboard: Add New → Project → import repo → Root Directory `app`.

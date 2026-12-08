@@ -52,3 +52,26 @@ h1 { font-size: clamp(2.4rem, 5vw, 4rem); max-width: 18ch; }
   .option { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .wrap { padding: var(--space-2xl) var(--space-md) var(--space-xl); }
 }
+
+/* ── gerak: halaman pemilih ──
+   Halaman ini netral, jadi geraknya pun kalem: hanya masuk berurutan dan
+   sedikit angkat pada pratinjau. Tidak mencoba meniru salah satu desain. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes ch-in { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+    .option {
+      animation: ch-in linear both;
+      animation-timeline: view();
+      animation-range: entry 6% entry 58%;
+    }
+    .option:nth-child(2) { animation-range: entry 12% entry 64%; }
+    .option:nth-child(3) { animation-range: entry 18% entry 70%; }
+  }
+
+  .shot img { transition: box-shadow 220ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .option:hover .shot img { transform: translateY(-2px); box-shadow: 0 10px 24px -18px oklch(20% 0.02 90 / 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option:hover .shot img { transform: none; box-shadow: none; }
+}
