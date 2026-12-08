@@ -103,6 +103,11 @@ const CASES = [
     probe: ['.frame-meta', '.about-head', '.about-facts > div:nth-child(2)', '.frame-copy'],
   },
   {
+    name: 'W halaman depan',
+    path: '/w/',
+    probe: ['.statement', '.svc li:nth-child(2)', '.idx li:nth-child(3)', '.steps li', '.band h2'],
+  },
+  {
     name: 'Z katalog',
     path: '/z/',
     probe: ['.card:nth-child(1)', '.card:nth-child(4)', '.compare h2', '.spec-table'],

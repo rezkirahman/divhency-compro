@@ -1,6 +1,6 @@
 # DIVHENCY — situs Astro
 
-Satu proyek, tiga desain, satu URL. Dibangun dengan **Astro** karena outputnya
+Satu proyek, empat desain, satu URL. Dibangun dengan **Astro** karena outputnya
 HTML statis penuh: tidak ada JavaScript framework yang dikirim ke browser,
 setiap halaman bisa dibaca crawler tanpa render, dan kecepatannya bagus untuk
 SEO company profile.
@@ -16,19 +16,36 @@ SEO company profile.
 | Kecepatan | CSS di-inline otomatis, HTML dikompres, tanpa hydration |
 | Deploy | Vercel mendeteksi Astro tanpa konfigurasi |
 
+## Empat arah
+
+| Kode | Nama | Nada | Rujukan |
+|---|---|---|---|
+| X | Lembar | Terang, padat, komersial | Halaman penjualan B2B |
+| Y | Urutan | Gelap, sinematik, satu proyek satu layar | Situs arsitektur pemenang award |
+| Z | Katalog | Kertas, garis 2px, seperti toko | Katalog produk |
+| W | Rangka | Hitam pekat, satu aksen oranye, tipografi raksasa | adm Design & Build |
+
+W mengikuti sistem adm: hitam `#080808`, oranye `#f57f00`, huruf grotesque besar,
+semua bidang datar, satu aksen saja. Yang tidak ditiru: hurufnya Plus Jakarta
+Sans (bukan Aeonik yang berbayar), animasi ruang 3D di halaman proyek mereka
+tidak dipakai, dan tidak ada satu pun klaim atau angka baru.
 ## Struktur
 
 ```
 app/
   astro.config.mjs        site + sitemap
-  src/layouts/            X.astro, Y.astro, Z.astro, Chooser.astro
-  src/styles/             x.css, y.css, z.css, chooser.css, review.css
+  src/layouts/            X.astro, Y.astro, Z.astro, W.astro, Chooser.astro
+  src/styles/             x.css, y.css, z.css, w.css, chooser.css, review.css
   src/pages/
     index.astro           halaman pemilih
-    x/ y/ z/              tiap desain: index, proyek, estimasi
+    x/ y/ z/ w/           tiap desain: index, proyek, estimasi
   public/
     assets/  previews/  calc.js  review.js
-  scripts/port.mjs        generator dari HTML statis (sekali pakai)
+  scripts/
+    port.mjs              generator dari HTML statis (sekali pakai)
+    check-links.mjs       tautan, anchor, dan berkas rujukan
+    check-anchors.mjs     id tujuan tautan ber-anchor
+    motion-check.mjs      uji gerak di peramban headless
 ```
 
 ## Perintah

@@ -84,3 +84,20 @@ console.log(
     : 'semua halaman punya tautan masuk'
 );
 
+/* Berkas yang dirujuk src/href (gambar, skrip) harus benar-benar ada di dist. */
+const missing = [];
+let media = 0;
+for (const page of pages) {
+  const html = await readFile(page, 'utf8');
+  for (const m of html.matchAll(/(?:src|href)="(\/[^"]+\.(?:png|jpe?g|webp|svg|js|css|woff2?))"/g)) {
+    media++;
+    const rel = m[1].replace(/^\//, '');
+    if (!files.includes(path.join(dist, rel))) missing.push(`${urlPathOf(page)}  ->  ${m[1]}`);
+  }
+}
+console.log(
+  missing.length
+    ? `BERKAS HILANG (${missing.length}):\n` + [...new Set(missing)].map((p) => '  ' + p).join('\n')
+    : `berkas rujukan dicek: ${media}, semua ada`
+);
+

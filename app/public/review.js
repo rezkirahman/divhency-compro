@@ -3,7 +3,8 @@
   var dirs = [
     { id: 'x', name: 'Lembar', sub: 'Komersial' },
     { id: 'y', name: 'Urutan', sub: 'Sinematik' },
-    { id: 'z', name: 'Katalog', sub: 'Produk' }
+    { id: 'z', name: 'Katalog', sub: 'Produk' },
+    { id: 'w', name: 'Rangka', sub: 'Struktural' }
   ];
 
   var script = document.currentScript;
@@ -33,7 +34,7 @@
 
   var list = document.createElement('nav');
   list.className = 'rb-list';
-  list.setAttribute('aria-label', 'Tiga desain');
+  list.setAttribute('aria-label', 'Empat desain');
 
   var active = null;
   dirs.forEach(function (d) {
@@ -59,7 +60,7 @@
 
   var pickName = active ? active.name : 'Lembar';
   var pickId = active ? active.id.toUpperCase() : 'X';
-  var msg = 'Halo DIVHENCY, saya sudah lihat tiga desain. Kami pilih desain ' +
+  var msg = 'Halo DIVHENCY, saya sudah lihat empat desain. Kami pilih desain ' +
     pickId + ' — ' + pickName + '.';
   var pick = document.createElement('a');
   pick.className = 'rb-pick';
