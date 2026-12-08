@@ -1,0 +1,72 @@
+/* Bar pemilih arah — chrome untuk sesi review klien.
+   Netral, memakai token --rb-* sendiri supaya tidak terpengaruh tema. */
+:root {
+  --rb-bg: #141215;
+  --rb-fg: #f2efe9;
+  --rb-muted: #a09a92;
+  --rb-line: #2f2b31;
+  --rb-hit: #ff4d1c;
+  --rb-hit-ink: #150a06;
+  --rb-active-ink: #5d5852;
+}
+
+.reviewbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 900;
+  background: var(--rb-bg);
+  color: var(--rb-fg);
+  border-top: 1px solid var(--rb-line);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.reviewbar * { box-sizing: border-box; }
+.rb-in {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--space-xs, 8px) var(--space-md, 16px);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md, 16px);
+  flex-wrap: wrap;
+}
+.rb-title { margin: 0; font-size: 12px; color: var(--rb-muted); white-space: nowrap; }
+.rb-list { display: flex; gap: var(--space-2xs, 4px); flex-wrap: wrap; }
+.rb-list a {
+  color: var(--rb-fg);
+  text-decoration: none;
+  padding: var(--space-2xs, 4px) var(--space-sm, 12px);
+  border: 1px solid var(--rb-line);
+  white-space: nowrap;
+}
+.rb-list a:hover { border-color: var(--rb-fg); }
+.rb-list a[aria-current="true"] { background: var(--rb-fg); color: var(--rb-bg); border-color: var(--rb-fg); }
+.rb-list a:focus-visible, .rb-pick:focus-visible, .rb-home:focus-visible { outline: 2px solid var(--rb-hit); outline-offset: 2px; }
+.rb-list b { font-weight: 600; }
+.rb-list span { color: var(--rb-muted); margin-left: var(--space-2xs, 4px); }
+.rb-list a[aria-current="true"] span { color: var(--rb-active-ink); }
+.rb-home { color: var(--rb-muted); text-decoration: none; margin-left: auto; }
+.rb-home:hover { color: var(--rb-fg); }
+.rb-pick {
+  background: var(--rb-hit);
+  color: var(--rb-hit-ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: var(--space-xs, 8px) var(--space-md, 16px);
+  white-space: nowrap;
+}
+.rb-pick:hover { filter: brightness(1.08); }
+.rb-pick:active { filter: brightness(0.95); }
+body { padding-bottom: var(--space-2xl, 64px); }
+@media (max-width: 720px) {
+  .rb-in { gap: var(--space-xs, 8px); padding: var(--space-xs, 8px) var(--space-sm, 12px); }
+  .rb-title, .rb-list span { display: none; }
+  .rb-list a { padding: var(--space-2xs, 4px) var(--space-xs, 8px); font-size: 12px; }
+  .rb-home { margin-left: 0; }
+  .rb-pick { margin-left: auto; }
+}
+@media print {
+  .reviewbar { display: none; }
+  body { padding-bottom: 0; }
+}

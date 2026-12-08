@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hitung estimasi — DIVHENCY</title>
+<meta name="description" content="Hitung estimasi booth, panggung, dan interior. Tarif dasar terbuka, hasil berupa rentang awal.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f7f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../review.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="index.html">DIVHENCY<span>®</span></a>
+  <nav aria-label="Navigasi">
+    <a href="index.html#katalog">Katalog</a>
+    <a href="estimasi.html" aria-current="page">Hitung</a>
+    <a href="index.html#tanya">Tanya</a>
+  </nav>
+  <a class="btn" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20sudah%20hitung%20estimasi.">WhatsApp</a>
+</header>
+
+<main>
+
+  <nav class="crumbs" aria-label="Remah roti">
+    <a href="index.html">Katalog</a> / <span>Hitung</span>
+  </nav>
+
+  <section class="intro intro--tight">
+    <h1>Hitung sendiri</h1>
+    <p class="sub">Tarifnya terbuka: Rp 1,8 juta per m² untuk booth, Rp 2 juta untuk panggung, Rp 2,4 juta untuk interior. Kalikan dengan luas, finishing, kota, dan durasi. Hasilnya rentang, bukan penawaran.</p>
+  </section>
+
+  <section class="calc-page">
+    <form class="calc-form" aria-label="Form estimasi">
+      <div class="field">
+        <label for="k-jenis">Jenis pekerjaan</label>
+        <select id="k-jenis"><option value="booth">Booth pameran</option><option value="panggung">Panggung &amp; backdrop</option><option value="interior">Interior</option></select>
+      </div>
+      <div class="field">
+        <label for="k-luas">Luas area <span class="val"><output id="k-luas-num" for="k-luas">36</output> m²</span></label>
+        <input type="range" id="k-luas" min="6" max="200" step="1" value="36">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="k-tier">Finishing</label>
+          <select id="k-tier"><option value="standard">Standard ×1,00</option><option value="premium">Premium ×1,35</option><option value="custom">Custom ×1,70</option></select>
+        </div>
+        <div class="field">
+          <label for="k-kota">Kota</label>
+          <select id="k-kota"><option value="jakarta">Jakarta ×1,00</option><option value="bandung">Bandung ×1,08</option><option value="surabaya">Surabaya ×1,12</option><option value="luar">Luar Jawa ×1,20</option></select>
+        </div>
+      </div>
+      <div class="field" data-row="hari">
+        <label for="k-hari">Durasi acara <span class="val"><output id="k-hari-num" for="k-hari">3</output> hari</span></label>
+        <input type="range" id="k-hari" min="1" max="7" step="1" value="3">
+      </div>
+    </form>
+
+    <aside class="calc-out" aria-live="polite">
+      <p class="label">Perkiraan</p>
+      <p class="calc-range" id="k-range">Rp 0</p>
+      <div class="calc-detail" id="k-rincian"></div>
+      <p class="fine">Rentang awal, minimum Rp 15 juta, dibulatkan ke Rp 500.000 terdekat. Bukan penawaran resmi.</p>
+      <a class="btn btn--full" id="k-wa" href="https://wa.me/6281311200020">Kirim ke WhatsApp</a>
+    </aside>
+  </section>
+
+  <section class="compare">
+    <h2>Tarif dasar</h2>
+    <table>
+      <thead>
+        <tr><th scope="col">Layanan</th><th scope="col">Per m2</th><th scope="col">Termasuk</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Booth pameran</th><td>Rp 1.800.000</td><td>Struktur, finishing, listrik, instalasi</td></tr>
+        <tr><th scope="row">Panggung &amp; backdrop</th><td>Rp 2.000.000</td><td>Struktur, backdrop cetak, instalasi</td></tr>
+        <tr><th scope="row">Interior</th><td>Rp 2.400.000</td><td>Gambar kerja, furniture, pencahayaan</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="faq">
+    <h2>Tanya singkat</h2>
+    <details><summary>Kenapa hasilnya rentang?</summary><p>Karena material, akses venue, dan tingkat detail masih bisa berubah. Rentang memberi ruang untuk itu sebelum gambar kerja final.</p></details>
+    <details><summary>Bisa lebih murah?</summary><p>Bisa. Booth modular dan finishing standard biasanya lebih ringan. Kirim ukuran dan tanggal, kami hitung ulang.</p></details>
+    <details><summary>Berapa lama pengerjaannya?</summary><p>Dua sampai enam minggu tergantung ukuran dan kompleksitas. Pemasangan di venue satu sampai tiga malam.</p></details>
+  </section>
+
+  <footer class="foot">
+    <p class="logo">DIVHENCY<span>®</span></p>
+    <p>Jl. Bukit Duri Tanjakan No 54 Blok B204, Bukit Duri, Tebet, Jakarta Selatan 12840</p>
+    <p>0813-11-2000-20 · 0851-7220-2801 · divhency@yahoo.co.id</p>
+    <p>Design &amp; Build. Jakarta, sejak 1998.</p>
+  </footer>
+
+</main>
+
+<a class="sticky" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20sudah%20hitung%20estimasi.">Chat WhatsApp</a>
+
+<script src="../calc.js" defer></script>
+<script src="../review.js" defer></script>
+</body>
+</html>

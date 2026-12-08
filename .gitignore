@@ -1,0 +1,23 @@
+# dependencies & build
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# artefak review & tangkapan layar
+docs/design/shots/
+poc/_shots/
+poc/_brand/page-*.jpg
+poc/_brand/contact-sheet.jpg
+
+# state alat desain
+.hallmark/
+.impeccable/
+
+# dokumen sumber (tidak untuk repo)
+COMPANY PROFILE DIVHENCY 2026.pdf
+*.pdf
+
+# OS
+Thumbs.db
+.DS_Store

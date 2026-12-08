@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Estimasi Biaya Booth &amp; Interior | DIVENCHY</title>
+  <meta name="description" content="Hitung perkiraan anggaran pembuatan booth pameran, kios retail, interior kafe, atau fit-out kantor secara instan dengan kalkulator DIVENCHY.">
+  <meta property="og:title" content="Kalkulator Estimasi Biaya | DIVENCHY Jakarta">
+  <meta property="og:description" content="Simulasikan estimasi biaya proyek booth pameran dan interior komersial berdasarkan luas, tier material, dan kota pelaksanaan.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="DIVENCHY Beranda">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-name">DIVENCHY</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="index.html#layanan">Layanan</a></li>
+          <li><a class="nav-link" href="index.html#portofolio">Portofolio</a></li>
+          <li><a class="nav-link" href="estimasi.html" aria-current="page">Estimasi Biaya</a></li>
+          <li><a class="nav-link" href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm header-wa" href="https://wa.me/6281234567890?text=Halo%20DIVENCHY%2C%20saya%20ingin%20konsultasi%20estimasi%20biaya%20proyek." target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu navigasi" data-menu-toggle>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-mobile" id="mobile-menu" aria-label="Navigasi mobile" hidden>
+      <ul class="nav-mobile-list">
+        <li><a class="nav-mobile-link" href="index.html">Home</a></li>
+        <li><a class="nav-mobile-link" href="index.html#layanan">Layanan</a></li>
+        <li><a class="nav-mobile-link" href="index.html#portofolio">Portofolio</a></li>
+        <li><a class="nav-mobile-link" href="estimasi.html" aria-current="page">Estimasi Biaya</a></li>
+        <li><a class="nav-mobile-link" href="#kontak">Kontak</a></li>
+      </ul>
+      <a class="btn btn--primary" href="https://wa.me/6281234567890?text=Halo%20DIVENCHY%2C%20saya%20ingin%20konsultasi%20estimasi%20biaya%20proyek." target="_blank" rel="noopener noreferrer">
+        Konsultasi via WhatsApp
+      </a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Estimasi Biaya</span>
+        </div>
+
+        <p class="eyebrow">Simulasi Anggaran</p>
+        <h1 class="page-title">KALKULATOR ESTIMASI BIAYA</h1>
+        <p class="page-lead">
+          Sesuaikan jenis proyek, luas area, tingkat material, dan kota lokasi kerja untuk mendapatkan kisaran anggaran secara langsung sebelum mengajukan penawaran resmi.
+        </p>
+      </div>
+    </section>
+
+    <!-- KALKULATOR -->
+    <section class="section">
+      <div class="container">
+        <div class="calc-layout">
+          <form class="calc-panel" id="calc-form" novalidate>
+            <!-- Jenis Proyek -->
+            <div class="field-group">
+              <div class="field-label">
+                <span>1. Jenis Proyek</span>
+              </div>
+              <div class="seg-grid seg-grid--4" role="radiogroup" aria-label="Jenis proyek">
+                <div class="seg-option">
+                  <input type="radio" id="type-booth" name="projectType" value="Booth" checked>
+                  <label for="type-booth">
+                    <span class="seg-main">Booth</span>
+                    <span class="seg-sub">Rp 1,8 jt/m²</span>
+                  </label>
+                </div>
+                <div class="seg-option">
+                  <input type="radio" id="type-retail" name="projectType" value="Retail">
+                  <label for="type-retail">
+                    <span class="seg-main">Retail</span>
+                    <span class="seg-sub">Rp 2,2 jt/m²</span>
+                  </label>
+                </div>
+                <div class="seg-option">
+                  <input type="radio" id="type-cafe" name="projectType" value="Cafe">
+                  <label for="type-cafe">
+                    <span class="seg-main">Café</span>
+                    <span class="seg-sub">Rp 2,5 jt/m²</span>
+                  </label>
+                </div>
+                <div class="seg-option">
+                  <input type="radio" id="type-office" name="projectType" value="Office">
+                  <label for="type-office">
+                    <span class="seg-main">Office</span>
+                    <span class="seg-sub">Rp 2,3 jt/m²</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Luas -->
+            <div class="field-group">
+              <label class="field-label" for="calc-area">
+                <span>2. Luas Area</span>
+                <span class="field-value" id="calc-area-value">36 m²</span>
+              </label>
+              <input class="range-input" type="range" id="calc-area" name="area" min="6" max="200" step="1" value="36">
+              <div class="range-scale">
+                <span>6 m²</span>
+                <span>100 m²</span>
+                <span>200 m²</span>
+              </div>
+            </div>
+
+            <!-- Tier -->
+            <div class="field-group">
+              <div class="field-label">
+                <span>3. Tier Material &amp; Finishing</span>
+              </div>
+              <div class="seg-grid seg-grid--3" role="radiogroup" aria-label="Tier material dan finishing">
+                <div class="seg-option">
+                  <input type="radio" id="tier-standard" name="tier" value="Standard">
+                  <label for="tier-standard">
+                    <span class="seg-main">Standard</span>
+                    <span class="seg-sub">×1,0 · Modular rapi</span>
+                  </label>
+                </div>
+                <div class="seg-option">
+                  <input type="radio" id="tier-premium" name="tier" value="Premium" checked>
+                  <label for="tier-premium">
+                    <span class="seg-main">Premium</span>
+                    <span class="seg-sub">×1,35 · Custom HPL</span>
+                  </label>
+                </div>
+                <div class="seg-option">
+                  <input type="radio" id="tier-custom" name="tier" value="Custom">
+                  <label for="tier-custom">
+                    <span class="seg-main">Custom</span>
+                    <span class="seg-sub">×1,7 · Ikonik penuh</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kota -->
+            <div class="field-group">
+              <label class="field-label" for="calc-city">
+                <span>4. Kota Pelaksanaan</span>
+              </label>
+              <select class="select-input" id="calc-city" name="city">
+                <option value="Jakarta" selected>Jakarta (×1,00 — Basis Workshop)</option>
+                <option value="Bandung">Bandung (×1,08 — Mobilisasi)</option>
+                <option value="Surabaya">Surabaya (×1,12 — Mobilisasi)</option>
+                <option value="Luar Jawa">Luar Jawa (×1,20 — Logistik Nasional)</option>
+              </select>
+            </div>
+
+            <!-- Hari Event (Booth only) -->
+            <div class="field-group" id="calc-days-group">
+              <label class="field-label" for="calc-days">
+                <span>5. Durasi Hari Event</span>
+                <span class="field-value" id="calc-days-value">3 hari</span>
+              </label>
+              <input class="range-input" type="range" id="calc-days" name="days" min="1" max="7" step="1" value="3">
+              <div class="range-scale">
+                <span>1 hari</span>
+                <span>4 hari</span>
+                <span>7 hari</span>
+              </div>
+            </div>
+          </form>
+
+          <!-- HASIL KALKULATOR -->
+          <aside class="calc-result-panel" aria-live="polite" aria-label="Hasil estimasi biaya">
+            <p class="result-label">Perkiraan Rentang Investasi (±15%)</p>
+            <p class="result-price" id="calc-result-range">Rp 82,0 – 110,5 jt</p>
+
+            <ul class="breakdown-list">
+              <li class="breakdown-row">
+                <span>Tarif dasar jenis proyek</span>
+                <strong id="out-base">Rp 1.800.000/m²</strong>
+              </li>
+              <li class="breakdown-row">
+                <span>Luas area</span>
+                <strong id="out-area">36 m²</strong>
+              </li>
+              <li class="breakdown-row">
+                <span>Faktor tier</span>
+                <strong id="out-tier">Premium (×1,35)</strong>
+              </li>
+              <li class="breakdown-row">
+                <span>Faktor kota</span>
+                <strong id="out-city">Jakarta (×1,00)</strong>
+              </li>
+              <li class="breakdown-row" id="out-days-row">
+                <span>Durasi event</span>
+                <strong id="out-days">3 hari (×1,10)</strong>
+              </li>
+              <li class="breakdown-row">
+                <span>Subtotal acuan</span>
+                <strong id="out-subtotal">Rp 96.228.000</strong>
+              </li>
+            </ul>
+
+            <p class="calc-disclaimer" id="out-min-note" hidden>
+              Nilai di bawah minimum proyek Rp 15.000.000 otomatis disesuaikan ke batas minimum produksi.
+            </p>
+
+            <p class="calc-disclaimer">
+              Estimasi awal, bukan penawaran resmi. Angka final mengikuti desain 3D, spesifikasi teknis, dan regulasi gedung/venue.
+            </p>
+
+            <a
+              class="btn btn--glow calc-wa-btn"
+              id="calc-wa-btn"
+              href="https://wa.me/6281234567890?text=Halo%20DIVENCHY%2C%20saya%20ingin%20konsultasi%20Booth%2036%20m%C2%B2%20tier%20Premium%20di%20Jakarta%20(3%20hari).%20Estimasi%20dari%20kalkulator%3A%20Rp%2082%2C0%E2%80%93110%2C5%20jt."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Kirim Estimasi ke WhatsApp
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Pertanyaan Umum</p>
+            <h2 class="section-title">FAQ PENAWARAN &amp; PRODUKSI</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Berapa lama pengerjaan booth?</summary>
+            <p>Rata-rata 2–6 minggu sejak persetujuan desain 3D, tergantung ukuran lahan, tingkat custom, dan kebutuhan struktur dua lantai.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Apakah bisa custom penuh?</summary>
+            <p>Ya. Seluruh desain, palet warna, material finishing, hingga tata lampu disesuaikan dengan panduan identitas brand Anda.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Apakah melayani luar kota?</summary>
+            <p>Ya, kami melayani pengiriman dan instalasi skala nasional dari workshop Jakarta Timur ke Bandung, Surabaya, Bali, hingga luar Jawa.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Bagaimana cara minta penawaran resmi?</summary>
+            <p>Gunakan kalkulator di atas lalu klik tombol WhatsApp untuk mengirim spesifikasi awal Anda, atau hubungi langsung tim kami dengan layout lahan.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA KONTAK -->
+    <section class="section section--red" id="kontak">
+      <div class="container">
+        <div class="cta-block">
+          <div>
+            <h2 class="cta-title">SUDAH PUNYA GAMBAR 3D ATAU DENAH LOKASI?</h2>
+            <p class="cta-copy">
+              Kirimkan file layout Anda via WhatsApp atau email agar tim estimator kami dapat menyusun RAB terperinci dalam 1–2 hari kerja.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn--dark" href="https://wa.me/6281234567890?text=Halo%20DIVENCHY%2C%20saya%20sudah%20punya%20denah%20%2F%20desain%20dan%20ingin%20minta%20RAB%20resmi." target="_blank" rel="noopener noreferrer">
+              Kirim Denah via WhatsApp
+            </a>
+            <a class="btn btn--outline" style="border-color:#111111; color:#111111;" href="proyek.html">
+              Lihat Studi Kasus NORDIK
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="brand-name" style="margin:0 0 10px;">DIVENCHY</p>
+          <p style="margin:0 0 10px; color:var(--ink-muted); max-width:36ch; font-size:14px;">
+            Exhibition &amp; Interior Contractor — Jakarta. Booth yang diingat. Ruang yang dijual.
+          </p>
+          <p style="margin:0; font-size:13px; color:var(--ink-dim);">
+            Jl. Contoh Raya No. 1, Jakarta Timur
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigasi</h3>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#layanan">Layanan</a></li>
+            <li><a href="index.html#portofolio">Portofolio</a></li>
+            <li><a href="proyek.html">Studi Kasus NORDIK</a></li>
+            <li><a href="estimasi.html">Estimasi Biaya</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Kontak</h3>
+          <ul class="footer-list">
+            <li>Telepon / WA: <a href="https://wa.me/6281234567890?text=Halo%20DIVENCHY%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20Anda." target="_blank" rel="noopener noreferrer">+62 812-3456-7890</a></li>
+            <li>Email: <a href="mailto:hello@divenchy.id">hello@divenchy.id</a></li>
+            <li>Instagram: <a href="#kontak">@divenchy.id</a></li>
+            <li>Alamat: Jl. Contoh Raya No. 1, Jakarta Timur</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 DIVENCHY (Brand &amp; Kontak Placeholder POC).</span>
+        <span>Varian 02 — Bold Exhibition</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- POC Switcher Badge -->
+  <nav class="poc-badge" aria-label="Pilih varian POC">
+    <span class="poc-badge-label">POC:</span>
+    <a href="../01-editorial/index.html">01 Editorial</a>
+    <a class="is-active" href="../02-bold/index.html" aria-current="page">02 Bold</a>
+    <a href="../03-corporate/index.html">03 Corporate</a>
+  </nav>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

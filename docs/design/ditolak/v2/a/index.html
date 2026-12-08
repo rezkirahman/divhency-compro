@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>DIVHENCY: Gambar kerja, RAB, lalu pemasangan</title>
+<meta name="description" content="Booth, panggung, dan interior. Digambar, dihitung, lalu dipasang satu tim dari workshop sendiri di Tebet, Jakarta. Sejak 1998.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DIVHENCY: Gambar kerja, RAB, lalu pemasangan">
+<meta property="og:description" content="Booth, panggung, dan interior. Semua dihitung sebelum produksi. Workshop Tebet, sejak 1998.">
+<meta property="og:image" content="../assets/hero.jpg">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../review.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "name": "Divhency",
+ "description": "Design and build booth pameran, panggung, dan interior.",
+ "foundingDate": "1998",
+ "telephone": "+62-813-1120-0020",
+ "email": "divhency@yahoo.co.id",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Jl. Bukit Duri Tanjakan No 54 Blok B204, Bukit Duri, Tebet",
+  "addressLocality": "Jakarta Selatan",
+  "postalCode": "12840",
+  "addressCountry": "ID"
+ },
+ "sameAs": ["https://www.instagram.com/divhency"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke isi</a>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a class="brand" href="index.html" aria-label="DIVHENCY, beranda">DIVHENCY</a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#karya">Karya</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#cara-kerja">Cara kerja</a>
+      <a href="estimasi.html">Estimasi</a>
+    </nav>
+    <a class="key key--sm" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20ingin%20konsultasi.">Konsultasi</a>
+  </div>
+</header>
+
+<main id="utama">
+
+  <section class="hero" aria-labelledby="judul">
+    <div class="container stage">
+      <div class="intro">
+        <h1 id="judul">Gambar kerja, RAB, lalu pemasangan.</h1>
+        <p class="lead">Booth, panggung, dan interior. Semua dihitung sebelum produksi.</p>
+        <div class="acts">
+          <a class="key" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20ingin%20konsultasi%20booth%20atau%20panggung.">Konsultasi via WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="quote">
+        <div class="quote-head">
+          <span class="quote-title">Ringkasan</span>
+          <span class="quote-note">RAB awal</span>
+        </div>
+
+        <div class="quote-fields">
+          <div class="qf qf--wide">
+            <label for="k-jenis">Jenis pekerjaan</label>
+            <select id="k-jenis" name="jenis">
+              <option value="booth">Booth</option>
+              <option value="panggung">Panggung dan backdrop</option>
+              <option value="interior">Interior</option>
+            </select>
+          </div>
+
+          <div class="qf">
+            <label for="k-luas"><span>Luas area</span> <output id="k-luas-num" for="k-luas">36</output></label>
+            <input type="range" id="k-luas" name="luas" min="6" max="200" step="1" value="36">
+          </div>
+
+          <div class="qf" data-row="hari">
+            <label for="k-hari"><span>Durasi acara</span> <output id="k-hari-num" for="k-hari">3</output></label>
+            <input type="range" id="k-hari" name="hari" min="1" max="7" step="1" value="3">
+          </div>
+
+          <div class="qf">
+            <label for="k-tier">Finishing</label>
+            <select id="k-tier" name="tier">
+              <option value="standard">Standard</option>
+              <option value="premium">Premium</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+
+          <div class="qf">
+            <label for="k-kota">Kota</label>
+            <select id="k-kota" name="kota">
+              <option value="jakarta">Jakarta</option>
+              <option value="bandung">Bandung</option>
+              <option value="surabaya">Surabaya</option>
+              <option value="luar">Luar Jawa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quote-out">
+          <span class="quote-cap">Rentang awal</span>
+          <span class="quote-range" id="k-range">Rp 0</span>
+          <div class="calc-detail" id="k-rincian"></div>
+        </div>
+
+        <span class="quote-fine">Rentang awal, bukan penawaran resmi.</span>
+        <a class="key key--primary" id="k-wa" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20ingin%20konsultasi%20dari%20kalkulator.">Konsultasi via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="karya" aria-labelledby="karya-judul">
+    <div class="container">
+      <div class="doc-head">
+        <h2 id="karya-judul">Karya</h2>
+        <p class="doc-note">Terpasang, dengan venue dan lingkupnya.</p>
+      </div>
+
+      <figure class="plate plate--wide">
+        <img src="../assets/hero.jpg" alt="Backdrop RUPS Gozco Plantations di Grand Hyatt Jakarta, dengan meja pimpinan di depannya." width="771" height="404" fetchpriority="high">
+        <figcaption>RUPS Gozco Plantations, Grand Hyatt Jakarta. Panggung utama dan backdrop lebar.</figcaption>
+      </figure>
+
+      <table class="ledger">
+        <caption class="visually-hidden">Daftar pekerjaan yang sudah terpasang</caption>
+        <thead>
+          <tr>
+            <th scope="col">Proyek</th>
+            <th scope="col">Lingkup</th>
+            <th scope="col">Venue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">RUPS Gozco</th>
+            <td data-label="Lingkup">Panggung dan backdrop</td>
+            <td data-label="Venue">Grand Hyatt Jakarta <a class="link link--inline" href="proyek.html">Studi kasus</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Booth Hydro</th>
+            <td data-label="Lingkup">Booth pameran</td>
+            <td data-label="Venue">Jakarta</td>
+          </tr>
+          <tr>
+            <th scope="row">Interior kafe</th>
+            <td data-label="Lingkup">Interior</td>
+            <td data-label="Venue">Jakarta</td>
+          </tr>
+          <tr>
+            <th scope="row">Rumah tinggal</th>
+            <td data-label="Lingkup">Interior hunian</td>
+            <td data-label="Venue">Jakarta</td>
+          </tr>
+          <tr>
+            <th scope="row">Panggung dan dekorasi</th>
+            <td data-label="Lingkup">Panggung</td>
+            <td data-label="Venue">Jakarta</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="layanan" aria-labelledby="layanan-judul">
+    <div class="container">
+      <div class="doc-head">
+        <h2 id="layanan-judul">Lingkup kerja</h2>
+        <p class="doc-note">Empat pekerjaan, satu tim.</p>
+      </div>
+
+      <table class="ledger ledger--matrix">
+        <caption class="visually-hidden">Lingkup kerja per jenis pekerjaan</caption>
+        <thead>
+          <tr>
+            <th scope="col">Layanan</th>
+            <th scope="col">Yang kami buat</th>
+            <th scope="col">Yang Anda terima</th>
+            <th scope="col">Tahap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Booth pameran</th>
+            <td data-label="Yang kami buat">Booth custom dan modular.</td>
+            <td data-label="Yang Anda terima">Struktur, finishing, listrik, instalasi.</td>
+            <td data-label="Tahap">Produksi, instalasi</td>
+          </tr>
+          <tr>
+            <th scope="row">Panggung dan backdrop</th>
+            <td data-label="Yang kami buat">Panggung, backdrop, dekorasi.</td>
+            <td data-label="Yang Anda terima">Panggung dan backdrop terpasang.</td>
+            <td data-label="Tahap">Desain, produksi, instalasi</td>
+          </tr>
+          <tr>
+            <th scope="row">Interior</th>
+            <td data-label="Yang kami buat">Fit-out kafe, kantor, retail.</td>
+            <td data-label="Yang Anda terima">Gambar kerja, furniture.</td>
+            <td data-label="Tahap">Produksi, instalasi</td>
+          </tr>
+          <tr>
+            <th scope="row">Custom build</th>
+            <td data-label="Yang kami buat">Bentuk yang belum ada di katalog.</td>
+            <td data-label="Yang Anda terima">Prototipe, lalu unit terpasang.</td>
+            <td data-label="Tahap">Desain, produksi</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="cara-kerja" aria-labelledby="kerja-judul">
+    <div class="container">
+      <div class="doc-head">
+        <h2 id="kerja-judul">Urutan kerja</h2>
+        <p class="doc-note">Lima tahap, dari konsultasi sampai bongkar.</p>
+      </div>
+
+      <table class="ledger ledger--steps">
+        <caption class="visually-hidden">Urutan pekerjaan dan hasil tiap tahap</caption>
+        <thead>
+          <tr>
+            <th scope="col">No</th>
+            <th scope="col">Tahap</th>
+            <th scope="col">Yang dikerjakan</th>
+            <th scope="col">Hasil</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">01</td>
+            <th scope="row">Konsultasi</th>
+            <td data-label="Yang dikerjakan">Venue, tanggal, ukuran area, dan anggaran.</td>
+            <td data-label="Hasil">Catatan kebutuhan</td>
+          </tr>
+          <tr>
+            <td class="num">02</td>
+            <th scope="row">Desain 3D dan RAB</th>
+            <td data-label="Yang dikerjakan">Desain dan rincian biaya.</td>
+            <td data-label="Hasil">Gambar 3D, RAB</td>
+          </tr>
+          <tr>
+            <td class="num">03</td>
+            <th scope="row">Produksi</th>
+            <td data-label="Yang dikerjakan">Di workshop sendiri, Tebet.</td>
+            <td data-label="Hasil">Unit jadi</td>
+          </tr>
+          <tr>
+            <td class="num">04</td>
+            <th scope="row">Instalasi</th>
+            <td data-label="Yang dikerjakan">Dipasang di venue, termasuk malam.</td>
+            <td data-label="Hasil">Unit terpasang</td>
+          </tr>
+          <tr>
+            <td class="num">05</td>
+            <th scope="row">Bongkar dan simpan</th>
+            <td data-label="Yang dikerjakan">Dibongkar atau disimpan.</td>
+            <td data-label="Hasil">Unit dibongkar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--refs" aria-labelledby="sejak">
+    <div class="container refs">
+      <h2 id="sejak">Sejak 1998</h2>
+      <p class="refs-line">Sudah mengerjakan booth, panggung, dan interior untuk perusahaan dan institusi di Jakarta.</p>
+      <p class="refs-clients">Gozco Plantations, ITSF, Hydro, BTPN, FIFGROUP</p>
+      <div class="refs-acts">
+        <p class="refs-close">RAB dan gambar 3D keluar sebelum produksi.</p>
+        <a class="key key--primary" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20punya%20acara.%20Ukuran%20area%2C%20tanggal%2C%20dan%20kota%3A%20">Konsultasi via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container foot-in">
+    <div>
+      <p class="brand">DIVHENCY</p>
+      <p class="foot-line">Design &amp; Build. Jakarta, sejak 1998.</p>
+    </div>
+    <nav aria-label="Halaman">
+      <p class="label">Halaman</p>
+      <a href="index.html">Beranda</a>
+      <a href="proyek.html">Studi kasus</a>
+      <a href="estimasi.html">Estimasi</a>
+    </nav>
+    <div>
+      <p class="label">Kontak</p>
+      <a href="tel:+6281311200020">0813-11-2000-20</a>
+      <a href="tel:+6285172202801">0851-7220-2801</a>
+      <a href="mailto:divhency@yahoo.co.id">divhency@yahoo.co.id</a>
+    </div>
+    <div>
+      <p class="label">Workshop</p>
+      <p class="foot-line">Jl. Bukit Duri Tanjakan No 54 Blok B204, Bukit Duri, Tebet, Jakarta Selatan 12840</p>
+      <a href="https://www.instagram.com/divhency">@divhency</a>
+    </div>
+  </div>
+</footer>
+<script src="../calc.js" defer></script>
+<script src="../review.js" defer></script>
+</body>
+</html>

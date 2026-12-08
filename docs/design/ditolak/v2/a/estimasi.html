@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Hitung estimasi biaya booth, panggung, interior | DIVHENCY</title>
+<meta name="description" content="Pilih jenis pekerjaan, ukuran, finishing, dan kota. Hasilnya rentang awal untuk anggaran booth, panggung, atau interior.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hitung estimasi biaya | DIVHENCY">
+<meta property="og:description" content="Rentang awal biaya booth, panggung, dan interior, dihitung dari tarif dasar per meter.">
+<meta property="og:image" content="../assets/booth.jpg">
+<meta property="og:locale" content="id_ID">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../review.css">
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke isi</a>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a class="brand" href="index.html" aria-label="DIVHENCY, beranda">DIVHENCY</a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="index.html#karya">Karya</a>
+      <a href="index.html#layanan">Layanan</a>
+      <a href="index.html#cara-kerja">Cara kerja</a>
+      <a href="estimasi.html" aria-current="page">Estimasi</a>
+    </nav>
+    <a class="key key--sm" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20ingin%20konsultasi.">Konsultasi</a>
+  </div>
+</header>
+
+<main id="utama">
+  <div class="container">
+    <header class="calc-head">
+      <h1>Hitung estimasi biaya</h1>
+      <p class="lead">Pilih jenis pekerjaan, ukuran, dan kota. Hasilnya rentang awal untuk anggaran.</p>
+    </header>
+
+    <div class="calc">
+      <form class="calc-form" aria-label="Form estimasi biaya">
+        <div class="field">
+          <label for="k-jenis">Jenis pekerjaan</label>
+          <select id="k-jenis" name="jenis">
+            <option value="booth">Booth</option>
+            <option value="panggung">Panggung dan backdrop</option>
+            <option value="interior">Interior</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="k-luas"><span>Luas area</span> <span class="field-val"><output id="k-luas-num" for="k-luas">36</output> m²</span></label>
+          <input type="range" id="k-luas" name="luas" min="6" max="200" step="1" value="36">
+          <div class="field-scale"><span>6 m²</span><span>200 m²</span></div>
+        </div>
+
+        <div class="field">
+          <label for="k-tier">Tingkat finishing</label>
+          <select id="k-tier" name="tier">
+            <option value="standard">Standard</option>
+            <option value="premium">Premium</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="k-kota">Kota</label>
+          <select id="k-kota" name="kota">
+            <option value="jakarta">Jakarta</option>
+            <option value="bandung">Bandung</option>
+            <option value="surabaya">Surabaya</option>
+            <option value="luar">Luar Jawa</option>
+          </select>
+        </div>
+
+        <div class="field" data-row="hari">
+          <label for="k-hari"><span>Durasi acara</span> <span class="field-val"><output id="k-hari-num" for="k-hari">3</output> hari</span></label>
+          <input type="range" id="k-hari" name="hari" min="1" max="7" step="1" value="3">
+          <div class="field-scale"><span>1 hari</span><span>7 hari</span></div>
+        </div>
+      </form>
+
+      <aside class="calc-out" aria-live="polite" aria-label="Hasil estimasi">
+        <p class="out-label">Rentang awal</p>
+        <p class="calc-range" id="k-range">Rp 0</p>
+        <div class="calc-detail" id="k-rincian"></div>
+        <p class="fine">Rentang awal. Bukan penawaran resmi.</p>
+        <a class="key key--primary" id="k-wa" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20ingin%20konsultasi%20dari%20kalkulator.">Konsultasi via WhatsApp</a>
+      </aside>
+    </div>
+
+    <section class="faq" aria-labelledby="faq-judul">
+      <h2 id="faq-judul">Pertanyaan umum</h2>
+      <details>
+        <summary>Kenapa hasilnya berupa rentang?</summary>
+        <p>Tarif dasar dikali luas, finishing, kota, dan durasi. Bahan dan akses venue masih bisa mengubah angka itu sebelum gambar kerja final.</p>
+      </details>
+      <details>
+        <summary>Bisa lebih murah?</summary>
+        <p>Bisa. Booth modular dan finishing Standard lebih ringan daripada yang Custom. Kirim ukuran dan tanggal, kami hitung ulang.</p>
+      </details>
+      <details>
+        <summary>Berapa lama pengerjaannya?</summary>
+        <p>Bergantung ukuran dan tingkat finishing. Produksi dikerjakan di workshop sendiri di Tebet, pemasangan di venue termasuk kerja malam.</p>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container foot-in">
+    <div>
+      <p class="brand">DIVHENCY</p>
+      <p class="foot-line">Design &amp; Build. Jakarta, sejak 1998.</p>
+    </div>
+    <nav aria-label="Halaman">
+      <p class="label">Halaman</p>
+      <a href="index.html">Beranda</a>
+      <a href="proyek.html">Studi kasus</a>
+      <a href="estimasi.html">Estimasi</a>
+    </nav>
+    <div>
+      <p class="label">Kontak</p>
+      <a href="tel:+6281311200020">0813-11-2000-20</a>
+      <a href="tel:+6285172202801">0851-7220-2801</a>
+      <a href="mailto:divhency@yahoo.co.id">divhency@yahoo.co.id</a>
+    </div>
+    <div>
+      <p class="label">Workshop</p>
+      <p class="foot-line">Jl. Bukit Duri Tanjakan No 54 Blok B204, Bukit Duri, Tebet, Jakarta Selatan 12840</p>
+      <a href="https://www.instagram.com/divhency">@divhency</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../calc.js" defer></script>
+<script src="../review.js" defer></script>
+</body>
+</html>
