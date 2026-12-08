@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "node scripts/check-links.mjs && node scripts/check-anchors.mjs",
     "check:motion": "node scripts/motion-check.mjs",
+    "shot": "node scripts/shot.mjs",
     "port": "node scripts/port.mjs"
   },
   "dependencies": {

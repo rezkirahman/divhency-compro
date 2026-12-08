@@ -46,6 +46,7 @@ app/
     check-links.mjs       tautan, anchor, dan berkas rujukan
     check-anchors.mjs     id tujuan tautan ber-anchor
     motion-check.mjs      uji gerak di peramban headless
+    shot.mjs              tangkap layar pada posisi gulir tertentu
 ```
 
 ## Perintah
@@ -112,6 +113,20 @@ Skrip itu membuka peramban headless lewat DevTools Protocol, menggulir setiap
 halaman, lalu memastikan elemen benar-benar berubah dari transparan ke terlihat.
 Gunakan `$env:REDUCED="1"` untuk menguji jalur `prefers-reduced-motion`.
 
+### Pola dari Aceternity UI
+
+Aceternity (114 komponen, React + Tailwind + Framer Motion) tidak bisa dipasang
+di Astro tanpa membawa React. Yang diambil adalah polanya, ditulis ulang:
+
+- **Sticky scroll reveal** — dipakai di bagian "Cara kerja" arah W: kolom tahap
+  bergulir, foto di kanan menempel dan berganti tiap tahap. Tanpa JavaScript,
+  memakai `view-timeline` bernama dan `animation-range` per gambar.
+- **Hover image links** — dipakai di indeks karya W: baris membuka pratinjau
+  foto saat disentuh, CSS saja.
+
+Yang sengaja tidak dipakai: aurora, meteors, sparkles, vortex, bento grid, dan
+shader. Semua itu latar bergaya "produk AI" dan bertabrakan dengan aturan
+desain proyek ini.
 Rujukan yang dipakai:
 
 - [Scroll entry and exit effects](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects) — pola `animation-timeline: view()` dengan `@supports` dan fallback.

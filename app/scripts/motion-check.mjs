@@ -105,7 +105,23 @@ const CASES = [
   {
     name: 'W halaman depan',
     path: '/w/',
-    probe: ['.statement', '.svc li:nth-child(2)', '.idx li:nth-child(3)', '.steps li', '.band h2'],
+    probe: ['.statement', '.svc li:nth-child(2)', '.idx li:nth-child(3)', '.proc-steps li', '.band h2'],
+    extra: `(async () => {
+      const tunggu = (ms) => new Promise(r => setTimeout(r, ms));
+      const imgs = [...document.querySelectorAll('.proc-media img')];
+      if (!imgs.length) return { foto: 'tidak ada' };
+      document.documentElement.style.scrollBehavior = 'auto';
+      const proc = document.querySelector('.proc');
+      const atas = proc.getBoundingClientRect().top + scrollY;
+      const tinggi = proc.offsetHeight;
+      const out = {};
+      for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+        window.scrollTo(0, Math.max(0, atas + tinggi * f - innerHeight * 0.45));
+        await tunggu(150);
+        out['gulir ' + Math.round(f * 100) + '%'] = imgs.map(i => Number(getComputedStyle(i).opacity).toFixed(2)).join('  ');
+      }
+      return out;
+    })()`,
   },
   {
     name: 'Z katalog',
