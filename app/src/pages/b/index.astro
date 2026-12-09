@@ -1,0 +1,175 @@
+---
+import Layout from '../../layouts/B.astro';
+---
+<Layout order="SPK-001" title="DIVHENCY — Booth, panggung, interior | Jakarta" description="Booth pameran, panggung, dan interior. Workshop Tebet. Jakarta, sejak 1998.">
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/b/">Divhency<span>.</span></a>
+    <nav aria-label="Navigasi utama">
+      <a href="#kerja">Pekerjaan</a>
+      <a href="#material">Material</a>
+      <a href="#hitung">Hitung</a>
+      <a href="/b/proyek/">Studi kasus</a>
+    </nav>
+    <a class="btn" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20ingin%20minta%20penawaran."><span>Buat order</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="tiny">Surat perintah kerja · Sejak 1998</p>
+      <h1 style="margin-top: 8px;">Kerja dari gambar, bukan dari <em>kira-kira</em>.</h1>
+      <p class="lead">Setiap pekerjaan punya lembar order: ukuran, material, tahapan, dan tanda tangan. Tidak ada produksi yang mulai sebelum lembar ini disetujui.</p>
+      <div class="acts">
+        <a class="btn" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20punya%20acara.%20Tanggal%2C%20venue%2C%20ukuran%20area%3A%20"><span>Konsultasi via WhatsApp</span></a>
+        <a class="btn btn--ghost" href="#kerja"><span>Lihat pekerjaan</span></a>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-head">
+        <h2>Lembar order</h2>
+        <span class="tiny">SPK-001</span>
+      </div>
+      <div class="ticket-row"><b>Workshop</b><span>Jl. Bukit Duri Tanjakan No 54, Tebet</span></div>
+      <div class="ticket-row"><b>Berdiri</b><span>1998</span></div>
+      <div class="ticket-row"><b>Jangkauan</b><span>Jakarta dan luar kota</span></div>
+      <div class="ticket-row"><b>Lingkup</b><span>Booth · panggung · interior · custom</span></div>
+      <ul class="ticket-items">
+        <li>Gambar 3D disetujui sebelum produksi</li>
+        <li>RAB keluar bersama gambar</li>
+        <li>Produksi di workshop sendiri</li>
+        <li>Pemasangan oleh tim yang sama</li>
+      </ul>
+      <span class="stamp stamp-abs">Disetujui</span>
+    </div>
+  </section>
+
+  <section class="wrap section" id="kerja">
+    <div class="head">
+      <h2>Pekerjaan</h2>
+      <p class="tiny">Empat lini</p>
+    </div>
+    <div class="jobs">
+      <div class="job"><span class="box"></span><h3>Booth pameran</h3><p>Custom dan modular untuk pameran, expo, dan trade show. Struktur, finishing, listrik, instalasi.</p><span class="tiny">2–3 minggu</span></div>
+      <div class="job"><span class="box"></span><h3>Panggung &amp; backdrop</h3><p>Acara korporat, hotel, dan venue besar. Termasuk dekorasi ruang.</p><span class="tiny">Pemasangan malam</span></div>
+      <div class="job"><span class="box"></span><h3>Interior</h3><p>Fit-out kafe, kantor, retail, dan rumah. Gambar kerja sampai furniture.</p><span class="tiny">4–6 minggu</span></div>
+      <div class="job"><span class="box"></span><h3>Custom build</h3><p>Bentuk yang belum ada. Prototipe dulu, produksi, lalu pasang.</p><span class="tiny">Prototipe dulu</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="material">
+    <div class="head">
+      <h2>Material &amp; tahapan</h2>
+      <p class="tiny">Ringkas</p>
+    </div>
+    <div class="grid-2">
+      <div class="listbox">
+        <h3>Bahan yang dipakai</h3>
+        <ul>
+          <li>Multiplek dan rangka hollow</li>
+          <li>Panel cetak dan vinyl</li>
+          <li>Karpet, lantai vinyl, dan trim</li>
+          <li>Lampu sorot dan instalasi listrik</li>
+        </ul>
+      </div>
+      <div class="listbox">
+        <h3>Tahapan</h3>
+        <ul>
+          <li>01 · Konsultasi: venue, ukuran, anggaran</li>
+          <li>02 · Desain 3D dan RAB</li>
+          <li>03 · Produksi di Tebet</li>
+          <li>04 · Instalasi di venue</li>
+          <li>05 · Bongkar atau simpan</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top: 16px;">
+      <figure class="photo"><img src="/assets/workshop.jpg" alt="Pengerjaan di workshop Tebet." width="800" height="533" loading="lazy"><figcaption>Workshop Tebet</figcaption></figure>
+      <figure class="photo"><img src="/assets/booth.jpg" alt="Booth pameran Hydro." width="769" height="400" loading="lazy"><figcaption>Booth Hydro, Jakarta</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="hitung">
+    <div class="head">
+      <h2>Hitung</h2>
+      <p class="tiny">Rentang awal</p>
+    </div>
+    <div class="calc">
+      <div class="form">
+        <div class="field">
+          <label for="k-jenis">Jenis pekerjaan</label>
+          <select id="k-jenis">
+            <option value="booth">Booth pameran</option>
+            <option value="panggung">Panggung &amp; backdrop</option>
+            <option value="interior">Interior</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="lh"><label for="k-luas">Luas area</label><span class="val"><output id="k-luas-num" for="k-luas">36</output> m²</span></div>
+          <input type="range" id="k-luas" min="6" max="200" step="1" value="36">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="k-tier">Finishing</label>
+            <select id="k-tier">
+              <option value="standard">Standard</option>
+              <option value="premium">Premium</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="k-kota">Kota</label>
+            <select id="k-kota">
+              <option value="jakarta">Jakarta</option>
+              <option value="bandung">Bandung</option>
+              <option value="surabaya">Surabaya</option>
+              <option value="luar">Luar Jawa</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" data-row="hari">
+          <div class="lh"><label for="k-hari">Durasi acara</label><span class="val"><output id="k-hari-num" for="k-hari">3</output> hari</span></div>
+          <input type="range" id="k-hari" min="1" max="7" step="1" value="3">
+        </div>
+      </div>
+
+      <div class="result">
+        <div class="result-head"><span class="tiny">Perkiraan</span><span class="tiny">SPK-001</span></div>
+        <p class="result-big" id="k-range">Rp 60,5 – 82,0 jt</p>
+        <div id="k-rincian"></div>
+        <p class="fine">Rentang awal, bukan penawaran resmi. Tarif indikatif.</p>
+        <a class="btn" id="k-wa" href="https://wa.me/6281311200020"><span>Kirim ke WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="qa">
+      <details>
+        <summary>Kenapa hasilnya berupa rentang?</summary>
+        <p>Karena material, akses venue, dan tingkat finishing baru pasti setelah survei.</p>
+      </details>
+      <details>
+        <summary>Bisa lebih murah?</summary>
+        <p>Bisa. Booth modular dengan ukuran standar biasanya masuk di batas bawah.</p>
+      </details>
+      <details>
+        <summary>Melayani luar kota?</summary>
+        <p>Ya. Produksi tetap di Tebet, lalu dikirim dan dipasang di lokasi.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>DIVHENCY · Design &amp; Build · Jakarta, sejak 1998</p>
+    <p>0813-11-2000-20 · <a href="mailto:divhency@yahoo.co.id">divhency@yahoo.co.id</a></p>
+    <p><a href="/b/proyek/">Studi kasus</a> · <a href="https://www.instagram.com/divhency">@divhency</a></p>
+  </div>
+</footer>
+
+<script is:inline src="/calc.js" defer></script>
+</Layout>

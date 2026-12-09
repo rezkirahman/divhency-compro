@@ -1,0 +1,57 @@
+---
+// Layout desain P — Peta.
+// Dunia: peta kota. Semua isi diatur menurut tempat.
+import '../styles/review.css';
+import '../styles/p.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+const { title, description, ogImage = '/assets/hero.jpg', noindex = true } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://divhency-pilih.vercel.app');
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {noindex && <meta name="robots" content="noindex">}
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={new URL(ogImage, canonical)}>
+  <meta name="theme-color" content="#f2f1ec">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="application/ld+json" is:inline>
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Divhency",
+    "description": "Design and build booth pameran, panggung, dan interior.",
+    "foundingDate": "1998",
+    "telephone": "+62-813-1120-0020",
+    "email": "divhency@yahoo.co.id",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jl. Bukit Duri Tanjakan No 54 Blok B204, Bukit Duri, Tebet",
+      "addressLocality": "Jakarta Selatan",
+      "postalCode": "12840",
+      "addressCountry": "ID"
+    },
+    "sameAs": ["https://www.instagram.com/divhency"]
+  }
+  </script>
+</head>
+<body>
+  <slot />
+  <script src="/review.js" defer></script>
+</body>
+</html>

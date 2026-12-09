@@ -8,7 +8,10 @@
     { id: 'v', name: 'Bingkai', sub: 'Neon' },
     { id: 'u', name: 'Cetak Biru', sub: 'Gambar kerja' },
     { id: 't', name: 'Arsip', sub: 'Lembar kontak' },
-    { id: 'k', name: 'Kabar', sub: 'Koran' }
+    { id: 'k', name: 'Kabar', sub: 'Koran' },
+    { id: 'p', name: 'Peta', sub: 'Lokasi' },
+    { id: 'e', name: 'Etalase', sub: 'Galeri' },
+    { id: 'b', name: 'Bengkel', sub: 'Order kerja' }
   ];
 
   var script = document.currentScript;
@@ -38,7 +41,7 @@
 
   var list = document.createElement('nav');
   list.className = 'rb-list';
-  list.setAttribute('aria-label', 'Delapan desain');
+  list.setAttribute('aria-label', 'Sebelas desain');
 
   var active = null;
   dirs.forEach(function (d) {
@@ -64,7 +67,7 @@
 
   var pickName = active ? active.name : 'Lembar';
   var pickId = active ? active.id.toUpperCase() : 'X';
-  var msg = 'Halo DIVHENCY, saya sudah lihat delapan desain. Kami pilih desain ' +
+  var msg = 'Halo DIVHENCY, saya sudah lihat sebelas desain. Kami pilih desain ' +
     pickId + ' — ' + pickName + '.';
   var pick = document.createElement('a');
   pick.className = 'rb-pick';

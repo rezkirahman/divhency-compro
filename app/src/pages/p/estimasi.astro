@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/P.astro';
+---
+<Layout title="Hitung estimasi biaya booth dan panggung | DIVHENCY" description="Pilih jenis pekerjaan, ukuran, dan kota. Hasilnya rentang awal untuk anggaran.">
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/p/">DIVHENCY<span>.</span></a>
+    <nav aria-label="Navigasi utama">
+      <a href="/p/#karya">Lokasi</a>
+      <a href="/p/#layanan">Layanan</a>
+      <a href="/p/#hitung">Hitung</a>
+      <a href="/p/proyek/">Studi kasus</a>
+    </nav>
+    <a class="btn" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20ingin%20minta%20penawaran."><span>Konsultasi</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <p class="mono">Lembar hitung</p>
+        <h1 style="margin-top: 8px;">Hitung estimasi biaya</h1>
+        <p class="lead">Pilih jenis pekerjaan, ukuran, dan kota. Hasilnya rentang awal. Angka final keluar setelah kami lihat venue dan material.</p>
+      </div>
+      <figure class="photo">
+        <img src="/assets/workshop.jpg" alt="Pengerjaan di workshop Tebet." width="800" height="533" loading="lazy">
+        <figcaption>Workshop Tebet</figcaption>
+      </figure>
+    </div>
+
+    <div class="panel" style="margin-top: clamp(18px, 3vw, 30px);">
+      <div class="calc">
+        <div class="form">
+          <div class="field">
+            <label for="k-jenis">Jenis pekerjaan</label>
+            <select id="k-jenis">
+              <option value="booth">Booth pameran</option>
+              <option value="panggung">Panggung &amp; backdrop</option>
+              <option value="interior">Interior</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="lh"><label for="k-luas">Luas area</label><span class="val"><output id="k-luas-num" for="k-luas">36</output> m²</span></div>
+            <input type="range" id="k-luas" min="6" max="200" step="1" value="36">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="k-tier">Finishing</label>
+              <select id="k-tier">
+                <option value="standard">Standard</option>
+                <option value="premium">Premium</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="k-kota">Kota</label>
+              <select id="k-kota">
+                <option value="jakarta">Jakarta</option>
+                <option value="bandung">Bandung</option>
+                <option value="surabaya">Surabaya</option>
+                <option value="luar">Luar Jawa</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" data-row="hari">
+            <div class="lh"><label for="k-hari">Durasi acara</label><span class="val"><output id="k-hari-num" for="k-hari">3</output> hari</span></div>
+            <input type="range" id="k-hari" min="1" max="7" step="1" value="3">
+          </div>
+        </div>
+
+        <div class="result">
+          <div class="result-head"><span class="mono">Perkiraan</span><span class="mono pin-text">P-01</span></div>
+          <p class="result-big" id="k-range">Rp 60,5 – 82,0 jt</p>
+          <div id="k-rincian"></div>
+          <p class="fine">Rentang awal, bukan penawaran resmi. Tarif indikatif.</p>
+          <a class="btn" id="k-wa" href="https://wa.me/6281311200020"><span>Kirim ke WhatsApp</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa" style="margin-top: clamp(18px, 3vw, 30px);">
+      <details>
+        <summary>Kenapa hasilnya berupa rentang?</summary>
+        <p>Karena material, akses venue, dan tingkat finishing baru pasti setelah survei.</p>
+      </details>
+      <details>
+        <summary>Bisa lebih murah?</summary>
+        <p>Bisa. Booth modular dengan ukuran standar biasanya masuk di batas bawah.</p>
+      </details>
+      <details>
+        <summary>Berapa lama pengerjaannya?</summary>
+        <p>Booth dan panggung 2 sampai 3 minggu. Fit-out interior 4 sampai 6 minggu.</p>
+      </details>
+      <details>
+        <summary>Melayani luar kota?</summary>
+        <p>Ya. Produksi tetap di Tebet, lalu dikirim dan dipasang di lokasi.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>DIVHENCY · Design &amp; Build · Jakarta, sejak 1998</p>
+    <p>0813-11-2000-20 · <a href="mailto:divhency@yahoo.co.id">divhency@yahoo.co.id</a></p>
+    <p><a href="/p/">Beranda</a> · <a href="/p/proyek/">Studi kasus</a></p>
+  </div>
+</footer>
+
+<script is:inline src="/calc.js" defer></script>
+</Layout>

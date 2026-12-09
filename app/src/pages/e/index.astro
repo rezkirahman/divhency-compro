@@ -1,0 +1,138 @@
+---
+import Layout from '../../layouts/E.astro';
+---
+<Layout title="DIVHENCY — Booth, panggung, interior | Jakarta" description="Booth pameran, panggung, dan interior. Workshop Tebet. Jakarta, sejak 1998.">
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/e/">Divhency</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#karya">Karya</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#hitung">Hitung</a>
+      <a href="/e/proyek/">Studi kasus</a>
+    </nav>
+    <a class="call" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20ingin%20minta%20penawaran.">Konsultasi</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <h1>Barang yang kami bangun, dipamerkan satu per satu.</h1>
+      <p>Booth, panggung, interior. Dikerjakan di workshop Tebet sejak 1998, dipasang oleh tim yang sama.</p>
+      <a class="btn" href="#karya">Lihat karya</a>
+    </div>
+    <figure class="case">
+      <img src="/assets/hero.jpg" alt="Panggung utama RUPS Gozco Plantations dengan backdrop lebar." width="771" height="404">
+      <figcaption class="label">01 · Panggung RUPS Gozco</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section" id="karya">
+    <p class="label">Karya</p>
+    <div class="index" style="margin-top: 18px;">
+      <a class="index-row" href="/e/proyek/">
+        <span class="label">01</span>
+        <span class="index-name">Panggung RUPS Gozco</span>
+        <span class="index-meta">Grand Hyatt Jakarta · panggung &amp; backdrop</span>
+        <span class="label">2014</span>
+      </a>
+      <a class="index-row" href="/e/proyek/">
+        <span class="label">02</span>
+        <span class="index-name">Booth Hydro</span>
+        <span class="index-meta">Jakarta · booth pameran</span>
+        <span class="label">Arsip</span>
+      </a>
+      <a class="index-row" href="/e/proyek/">
+        <span class="label">03</span>
+        <span class="index-name">Interior kafe</span>
+        <span class="index-meta">Jakarta · interior</span>
+        <span class="label">Arsip</span>
+      </a>
+      <a class="index-row" href="/e/proyek/">
+        <span class="label">04</span>
+        <span class="index-name">Rumah tinggal</span>
+        <span class="index-meta">Jakarta · interior hunian</span>
+        <span class="label">Arsip</span>
+      </a>
+      <a class="index-row" href="/e/proyek/">
+        <span class="label">05</span>
+        <span class="index-name">Panggung &amp; dekorasi</span>
+        <span class="index-meta">Jakarta · panggung</span>
+        <span class="label">Arsip</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section" id="layanan">
+    <p class="label">Layanan</p>
+    <ul class="list" style="margin-top: 18px; padding: 0;">
+      <li><span class="label">01</span><h3>Booth pameran</h3><p>Custom dan modular untuk pameran, expo, dan trade show.</p></li>
+      <li><span class="label">02</span><h3>Panggung &amp; backdrop</h3><p>Acara korporat, hotel, dan venue besar.</p></li>
+      <li><span class="label">03</span><h3>Interior</h3><p>Fit-out kafe, kantor, retail, dan rumah.</p></li>
+      <li><span class="label">04</span><h3>Custom build</h3><p>Bentuk yang belum ada. Prototipe dulu, lalu pasang.</p></li>
+    </ul>
+  </section>
+
+  <section class="wrap section" id="hitung">
+    <p class="label">Hitung</p>
+    <div class="calc" style="margin-top: 24px;">
+      <div class="form">
+        <div class="field">
+          <label for="k-jenis">Jenis pekerjaan</label>
+          <select id="k-jenis">
+            <option value="booth">Booth pameran</option>
+            <option value="panggung">Panggung &amp; backdrop</option>
+            <option value="interior">Interior</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="lh"><label for="k-luas">Luas area</label><span class="val"><output id="k-luas-num" for="k-luas">36</output> m²</span></div>
+          <input type="range" id="k-luas" min="6" max="200" step="1" value="36">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="k-tier">Finishing</label>
+            <select id="k-tier">
+              <option value="standard">Standard</option>
+              <option value="premium">Premium</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="k-kota">Kota</label>
+            <select id="k-kota">
+              <option value="jakarta">Jakarta</option>
+              <option value="bandung">Bandung</option>
+              <option value="surabaya">Surabaya</option>
+              <option value="luar">Luar Jawa</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" data-row="hari">
+          <div class="lh"><label for="k-hari">Durasi acara</label><span class="val"><output id="k-hari-num" for="k-hari">3</output> hari</span></div>
+          <input type="range" id="k-hari" min="1" max="7" step="1" value="3">
+        </div>
+      </div>
+
+      <div class="result">
+        <p class="label">Perkiraan</p>
+        <p class="result-big" id="k-range">Rp 60,5 – 82,0 jt</p>
+        <div id="k-rincian"></div>
+        <p class="fine">Rentang awal, bukan penawaran resmi. Tarif indikatif.</p>
+        <a class="btn" id="k-wa" href="https://wa.me/6281311200020">Kirim ke WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>DIVHENCY · Design &amp; Build · Jakarta, sejak 1998</p>
+    <p>0813-11-2000-20 · <a href="mailto:divhency@yahoo.co.id">divhency@yahoo.co.id</a></p>
+    <p><a href="/e/proyek/">Studi kasus</a> · <a href="https://www.instagram.com/divhency">@divhency</a></p>
+  </div>
+</footer>
+
+<script is:inline src="/calc.js" defer></script>
+</Layout>

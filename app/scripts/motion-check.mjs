@@ -103,6 +103,21 @@ const CASES = [
     probe: ['.spec-table tbody tr:nth-child(2)', '.plate', '.calc-form', '.faq details'],
   },
   {
+    name: 'P peta',
+    path: '/p/',
+    probe: ['.place:nth-child(2)', '.legend-item:nth-child(3)', '.panel', '.qa details'],
+  },
+  {
+    name: 'E etalase',
+    path: '/e/',
+    probe: ['.index-row', '.list li:nth-child(2)', '.fact', '.calc'],
+  },
+  {
+    name: 'B bengkel',
+    path: '/b/',
+    probe: ['.job:nth-child(2)', '.listbox', '.photo', '.calc'],
+  },
+  {
     name: 'K kabar',
     path: '/k/',
     probe: ['.photo', '.ad:nth-child(2)', '.coupon', '.qa details'],
