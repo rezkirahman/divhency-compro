@@ -62,7 +62,7 @@
 
   var home = document.createElement('a');
   home.className = 'rb-home';
-  home.href = root.href;
+  home.href = new URL('pilih/', root).href;
   home.textContent = 'Semua desain';
   inner.appendChild(home);
 

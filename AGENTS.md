@@ -63,6 +63,30 @@ Halaman yang geraknya serius punya puluhan; halaman yang cuma fade-up punya
 hitungan transisi kecil. Angka itu bukan nilai mutu, tapi kalau angkanya kecil
 untuk sebuah halaman yang katanya "bergerak", berarti belum ada apa-apa.
 
+## Pintu depan
+
+`/` adalah **sampul**, bukan daftar. Halaman pemilihan desain ada di `/pilih/`.
+
+Kesalahan yang sudah terjadi: yang dibuka pertama kali adalah halaman pemilihan.
+Layar pertama hanya teks di atas kertas krem — tidak ada foto, tidak ada warna,
+tidak ada alasan untuk berhenti. Komentar yang muncul: "pas buka websitenya
+tidak ada yang menarik". Wajar: yang terbuka adalah meja kerja, bukan perusahaan.
+
+Aturan untuk sampul dan halaman mana pun yang dibuka pertama:
+
+- **Layar pertama harus punya gambar, bukan hanya huruf.** Perusahaan ini menjual
+  sesuatu yang dilihat. Foto penuh lebih jujur daripada satu kalimat janji.
+- **Kalimat di layar pertama harus tentang perusahaan, bukan tentang situsnya.**
+  "Booth, panggung, interior" benar. "Isinya sama, yang berbeda cara tampil"
+  adalah instruksi internal; taruh di `/pilih/`, jangan di sampul.
+- **Satu tindakan utama.** Di sampul: satu tombol jelas. Jangan buat pengunjung
+  memilih sebelum diberi alasan.
+- **Foto lanskap di layar tegak akan terpotong jadi seiris.** Di ponsel, turunkan
+  foto jadi pita di bagian atas lalu pudarkan ke latar gelap; jangan paksa
+  memenuhi 100svh.
+- **Bar pemilih desain tidak dipasang di sampul.** Itu alat kerja, bukan bagian
+  dari kesan pertama.
+
 ## Verifikasi: untuk kebenaran, bukan selera
 
 Yang wajib dicek sebelum push:
@@ -80,8 +104,8 @@ Pemeriksaan dipakai untuk menangkap kerusakan, bukan untuk menilai rasa.
 
 Huruf yang sudah dipakai: X, Y, Z, W, V, U, T, K, P, E, B, L. Arah berikutnya
 pakai huruf baru, lengkapi tiga halaman (beranda, studi kasus, hitung), daftarkan
-di `src/pages/index.astro` dan `public/review.js`, dan buat pratinjau
-`public/previews/<huruf>.jpg`.
+di `src/pages/pilih/index.astro`, `public/review.js`, dan daftar huruf di sampul
+(`src/pages/index.astro`), lalu buat pratinjau `public/previews/<huruf>.jpg`.
 
 ## Bahasa
 
