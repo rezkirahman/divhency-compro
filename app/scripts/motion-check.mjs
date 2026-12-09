@@ -90,12 +90,17 @@ const CASES = [
   {
     name: 'X halaman depan',
     path: '/x/',
-    probe: ['.spec-table tbody tr:nth-child(2)', '.plate', '.calc-form', '.faq details'],
+    probe: ['.sec-head', '.caps-list li:nth-child(2)', '.card:nth-child(1)', '.calc', '.faq details'],
   },
   {
     name: 'X studi kasus',
     path: '/x/proyek/',
-    probe: ['.page-head', '.meta-grid', '.plate', '.two-col > *'],
+    probe: ['.page-head', '.case-facts', '.plate', '.two-col > *'],
+  },
+  {
+    name: 'U cetak biru',
+    path: '/u/',
+    probe: ['.spec-table tbody tr:nth-child(2)', '.plate', '.calc-form', '.faq details'],
   },
   {
     name: 'Y halaman depan',
