@@ -1,6 +1,6 @@
 # DIVHENCY — situs Astro
 
-Satu proyek, enam desain, satu URL. Dibangun dengan **Astro** karena outputnya
+Satu proyek, tujuh desain, satu URL. Dibangun dengan **Astro** karena outputnya
 HTML statis penuh: tidak ada JavaScript framework yang dikirim ke browser,
 setiap halaman bisa dibaca crawler tanpa render, dan kecepatannya bagus untuk
 SEO company profile.
@@ -16,7 +16,7 @@ SEO company profile.
 | Kecepatan | CSS di-inline otomatis, HTML dikompres, tanpa hydration |
 | Deploy | Vercel mendeteksi Astro tanpa konfigurasi |
 
-## Enam arah
+## Tujuh arah
 
 | Kode | Nama | Nada | Rujukan |
 |---|---|---|---|
@@ -26,6 +26,7 @@ SEO company profile.
 | W | Rangka | Hitam pekat, satu aksen oranye, tipografi raksasa | adm Design & Build |
 | V | Bingkai | Hitam murni, ungu neon, jendela membulat, tombol pill | leonardo.ai |
 | U | Cetak Biru | Lembar gambar kerja: kertas ber-grid, garis ukur, blok judul | Gambar kerja / DED |
+| T | Arsip | Lembar kontak cetak: foto kecil bernomor, spidol merah, cap | Arsip studio foto |
 
 W mengikuti sistem adm: hitam `#080808`, oranye `#f57f00`, huruf grotesque besar,
 semua bidang datar, satu aksen saja. Yang tidak ditiru: hurufnya Plus Jakarta
@@ -43,11 +44,11 @@ mengapit jendela foto.
 ```
 app/
   astro.config.mjs        site + sitemap
-  src/layouts/            X, Y, Z, W, V, U (.astro) + Chooser.astro
-  src/styles/             x, y, z, w, v, u (.css) + chooser.css, review.css
+  src/layouts/            X, Y, Z, W, V, U, T (.astro) + Chooser.astro
+  src/styles/             x, y, z, w, v, u, t (.css) + chooser.css, review.css
   src/pages/
     index.astro           halaman pemilih
-    x/ y/ z/ w/ v/ u/     tiap desain: index, proyek, estimasi
+    x/ y/ z/ w/ v/ u/ t/  tiap desain: index, proyek, estimasi
   public/
     assets/  previews/  calc.js  review.js
   scripts/

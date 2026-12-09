@@ -58,7 +58,8 @@
 }
 .rb-pick:hover { filter: brightness(1.08); }
 .rb-pick:active { filter: brightness(0.95); }
-body { padding-bottom: var(--space-2xl, 64px); }
+body { padding-bottom: 116px; }
+@media (max-width: 900px) { body { padding-bottom: 168px; } }
 @media (max-width: 720px) {
   .rb-in { gap: var(--space-xs, 8px); padding: var(--space-xs, 8px) var(--space-sm, 12px); }
   .rb-title, .rb-list span { display: none; }
