@@ -1,6 +1,6 @@
 # DIVHENCY — situs Astro
 
-Satu proyek, empat desain, satu URL. Dibangun dengan **Astro** karena outputnya
+Satu proyek, lima desain, satu URL. Dibangun dengan **Astro** karena outputnya
 HTML statis penuh: tidak ada JavaScript framework yang dikirim ke browser,
 setiap halaman bisa dibaca crawler tanpa render, dan kecepatannya bagus untuk
 SEO company profile.
@@ -16,7 +16,7 @@ SEO company profile.
 | Kecepatan | CSS di-inline otomatis, HTML dikompres, tanpa hydration |
 | Deploy | Vercel mendeteksi Astro tanpa konfigurasi |
 
-## Empat arah
+## Lima arah
 
 | Kode | Nama | Nada | Rujukan |
 |---|---|---|---|
@@ -24,21 +24,29 @@ SEO company profile.
 | Y | Urutan | Gelap, sinematik, satu proyek satu layar | Situs arsitektur pemenang award |
 | Z | Katalog | Kertas, garis 2px, seperti toko | Katalog produk |
 | W | Rangka | Hitam pekat, satu aksen oranye, tipografi raksasa | adm Design & Build |
+| V | Bingkai | Hitam murni, ungu neon, jendela membulat, tombol pill | leonardo.ai |
 
 W mengikuti sistem adm: hitam `#080808`, oranye `#f57f00`, huruf grotesque besar,
 semua bidang datar, satu aksen saja. Yang tidak ditiru: hurufnya Plus Jakarta
 Sans (bukan Aeonik yang berbayar), animasi ruang 3D di halaman proyek mereka
 tidak dipakai, dan tidak ada satu pun klaim atau angka baru.
+
+V mengikuti sistem leonardo.ai: latar `#000`, permukaan `#0a0a0a` sampai
+`#252525`, teks `#ededed` (bukan putih murni), aksen ungu `#6e60ee`, kartu
+radius 16px, tombol pill, satu warna aksen saja untuk aksi utama. Yang tidak
+ditiru: huruf UfficioDisplay dan CanvaSans (tidak tersedia bebas), dan
+tipografi 3D melengkung di hero mereka. Diganti kata raksasa datar yang
+mengapit jendela foto.
 ## Struktur
 
 ```
 app/
   astro.config.mjs        site + sitemap
-  src/layouts/            X.astro, Y.astro, Z.astro, W.astro, Chooser.astro
-  src/styles/             x.css, y.css, z.css, w.css, chooser.css, review.css
+  src/layouts/            X.astro, Y.astro, Z.astro, W.astro, V.astro, Chooser.astro
+  src/styles/             x.css, y.css, z.css, w.css, v.css, chooser.css, review.css
   src/pages/
     index.astro           halaman pemilih
-    x/ y/ z/ w/           tiap desain: index, proyek, estimasi
+    x/ y/ z/ w/ v/        tiap desain: index, proyek, estimasi
   public/
     assets/  previews/  calc.js  review.js
   scripts/

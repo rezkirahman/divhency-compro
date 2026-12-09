@@ -124,6 +124,11 @@ const CASES = [
     })()`,
   },
   {
+    name: 'V halaman depan',
+    path: '/v/',
+    probe: ['.stat:nth-child(2)', '.tile:nth-child(1)', '.shot--c', '.step:nth-child(3)', '.panel h2'],
+  },
+  {
     name: 'Z katalog',
     path: '/z/',
     probe: ['.card:nth-child(1)', '.card:nth-child(4)', '.compare h2', '.spec-table'],
