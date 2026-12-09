@@ -288,3 +288,63 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--red); }
   .frame:hover img { scale: none; }
   .frame:hover::before { opacity: 0.9; scale: 1; }
 }
+
+/* ── gerak: T · roda angka ──
+   Angka 1998 — satu-satunya tahun yang tercatat di halaman ini — dipasang
+   sebagai roda arsip. Tiap digit punya roda sendiri; semuanya berputar satu
+   putaran penuh, tapi berhenti di waktu yang berbeda (jangkauan gulir tiap
+   kolom berbeda). Garis merah di bawah pelat tumbuh dari kiri dengan kurva
+   literal, label "Sejak" dan "Jakarta" masuk bertahap, bukan pudar halus.
+
+   Keadaan dasar = angka biasa "1998". Roda hanya dipasang kalau peramban
+   mendukung animasi gulir bernama dan pengguna tidak meminta gerak dikurangi. */
+
+.year-plate {
+  position: relative; display: flex; align-items: center; flex-wrap: wrap;
+  gap: clamp(10px, 2vw, 22px);
+  margin-top: 20px; padding: 10px 0 12px;
+  border-block: 1px solid var(--rule);
+}
+.year-odo {
+  font-family: var(--display); font-size: clamp(1.7rem, 1rem + 2.6vw, 3rem);
+  line-height: 1; color: var(--cream); font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.year-odo-plain { display: block; }
+.year-odo-wheel { display: none; }
+.year-rule {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--red); transform-origin: 0 50%; scale: 1 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .year-plate { view-timeline: --t-roda block; }
+
+  @supports ((animation-timeline: view()) and (view-timeline: --t-roda block)) {
+    .year-odo-plain { display: none; }
+    .year-odo-wheel { display: flex; align-items: flex-start; }
+    .year-col { display: block; height: 1em; overflow: clip; text-align: center; }
+    .year-col-in {
+      display: block; translate: 0 0;
+      animation: t-roda-buka steps(6, jump-end) both;
+      animation-timeline: --t-roda;
+    }
+    .year-col-in > span { display: block; height: 1em; line-height: 1; }
+    .year-plate .mono {
+      animation: t-roda-cap steps(3, jump-end) both;
+      animation-timeline: --t-roda;
+      animation-range: cover 6% cover 38%;
+    }
+    .year-rule {
+      animation: t-roda-garis cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --t-roda;
+      animation-range: cover 4% cover 66%;
+    }
+  }
+}
+
+/* Roda tidak lagi berputar melewati tahun yang salah: setiap kolom terbuka
+   bertahap dari atas, jadi angka yang terlihat selalu 1, 9, 9, 8. */
+@keyframes t-roda-buka { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes t-roda-cap { from { opacity: 0.3; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+@keyframes t-roda-garis { from { scale: 0 1; } to { scale: 1 1; } }

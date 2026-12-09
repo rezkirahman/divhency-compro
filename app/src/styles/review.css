@@ -67,7 +67,7 @@ body { padding-bottom: 54px; }
   .rb-in { gap: var(--space-xs, 8px); padding: var(--space-xs, 8px) var(--space-sm, 12px); }
   .rb-title, .rb-list span { display: none; }
   .rb-list a { padding: var(--space-2xs, 4px) var(--space-xs, 8px); font-size: 12px; }
-  .rb-home { margin-left: 0; }
+  .rb-home { margin-left: 0; flex: 0 0 auto; border-left: 1px solid var(--rb-line); padding-left: 10px; }
   .rb-pick { margin-left: auto; }
 }
 /* Penutup. Setiap arah punya kaki halaman dengan kelas berbeda, jadi aturannya

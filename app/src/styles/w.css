@@ -480,3 +480,48 @@ body::after {
   .marquee-track { animation: none; }
   body::after { display: none; }
 }
+
+/* ── gerak: W — garis tergambar ──
+   Rangka digambar berurutan mengikuti gulir: dua batang horizontal dulu,
+   lalu tujuh vertikal, lalu enam diagonal; satu kepala penyapu bergerak
+   dari kiri ke kanan. Keadaan dasar = rangka sudah tergambar penuh,
+   kepala berhenti di ujung kanan. */
+.w-truss { margin-top: clamp(20px, 3vw, 32px); view-timeline: --wtruss block; }
+.w-truss-plate {
+  position: relative; padding: clamp(16px, 3vw, 40px);
+  border: 1px solid var(--line);
+}
+.w-truss-svg { display: block; width: 100%; height: auto; }
+.w-truss-svg path {
+  fill: none; stroke: var(--paper); stroke-width: 1.6;
+  stroke-dasharray: 100; stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+.w-truss-svg path.chord { stroke: var(--accent); stroke-width: 2.2; }
+.w-truss-svg path.diag { stroke: var(--dim); stroke-width: 1.1; }
+.w-truss-head {
+  position: absolute; inset-block: clamp(16px, 3vw, 40px); inset-inline: clamp(16px, 3vw, 40px);
+  pointer-events: none; translate: 100% 0;
+}
+.w-truss-head i { display: block; width: 1px; height: 100%; background: var(--accent); opacity: 0.9; }
+.w-truss-head b {
+  position: absolute; top: -3px; left: 0; width: 7px; height: 7px;
+  margin-left: -3px; border-radius: 50%; background: var(--accent);
+}
+.w-truss-cap { margin-top: 12px; font-size: 0.74rem; letter-spacing: 0.08em; color: var(--dim); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (view-timeline: --wtruss block)) {
+    .w-truss-svg path {
+      animation: w-draw linear both;
+      animation-timeline: --wtruss;
+    }
+    .w-truss-head {
+      animation: w-head linear both;
+      animation-timeline: --wtruss;
+      animation-range: entry 0% cover 80%;
+    }
+  }
+}
+@keyframes w-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes w-head { from { translate: 0 0; } to { translate: 100% 0; } }

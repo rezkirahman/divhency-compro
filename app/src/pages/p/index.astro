@@ -33,6 +33,7 @@ import Layout from '../../layouts/P.astro';
     </div>
 
     <figure class="map">
+      <div class="map-view">
       <svg viewBox="0 0 600 420" role="img" aria-labelledby="map-title">
         <title id="map-title">Peta ringkas Jakarta dengan tiga titik pekerjaan: Grand Hyatt, JIExpo, dan PRJ.</title>
         <rect class="land" x="0" y="0" width="600" height="420"></rect>
@@ -81,6 +82,9 @@ import Layout from '../../layouts/P.astro';
           <text class="pin-name" x="206" y="358">TEBET</text>
         </g>
       </svg>
+        <span class="map-shade" aria-hidden="true"></span>
+        <span class="map-glow" aria-hidden="true"></span>
+      </div>
       <figcaption class="map-cap">
         <span class="mono">SKETSA LOKASI · BUKAN PETA UKUR</span>
         <span class="mono">4 TITIK</span>

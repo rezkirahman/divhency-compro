@@ -99,7 +99,16 @@ import Layout from '../../layouts/U.astro';
               <text x="288" y="330" class="t-blue">MASUK</text>
               <text x="112" y="360" class="t-red">CONTOH DENAH · BUKAN GAMBAR PROYEK</text>
             </g>
+
+            <!-- garis bantu plotter: digambar menyusul, bukan bagian dari denah asli -->
+            <g class="plot-extra" aria-hidden="true">
+              <path class="pl" pathLength="100" d="M280 70 V 310" style="animation-range: cover 66% cover 88%"></path>
+              <path class="pl" pathLength="100" d="M100 190 H 460" style="animation-range: cover 70% cover 90%"></path>
+              <path class="pl" pathLength="100" d="M288 302 V 262" style="animation-range: cover 74% cover 92%"></path>
+              <path class="pl" pathLength="100" d="M288 262 H 200" style="animation-range: cover 78% cover 94%"></path>
+            </g>
           </svg>
+          <div class="plot-head" aria-hidden="true"><i></i><b></b></div>
           <figcaption class="plan-cap">
             <span class="code">DENAH · BOOTH 6.00 × 4.00 M</span>
             <span class="code">DIGAMBAR: DIVHENCY</span>

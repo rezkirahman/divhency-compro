@@ -401,3 +401,62 @@ body::after {
   body::after { display: none; }
   .plate-img:hover img, .gallery-2 figure:hover img { scale: none; }
 }
+
+/* ── gerak: U · kepala plotter ──
+   Satu kepala plotter menyapu denah dari kiri ke kanan, mengikuti posisi gulir,
+   lalu berhenti di tepi kanan. Di belakangnya beberapa garis bantu digambar
+   berurutan (stroke-dashoffset), dan garis kepala tumbuh lebih dulu dengan
+   kecepatan berbeda supaya urutannya terasa seperti mesin gambar, bukan fade.
+
+   Keadaan dasar = denah utuh. Kepala plotter hanya alat bantu lihat, jadi tanpa
+   animasi ia disembunyikan; garis bantu sudah dalam keadaan selesai digambar. */
+
+.plot-head { display: none; }
+.plot-extra .pl {
+  fill: none; stroke: var(--blue); stroke-width: 0.9;
+  stroke-dasharray: 100; stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .plan { view-timeline: --u-plot block; }
+
+  @supports ((animation-timeline: view()) and (view-timeline: --u-plot block)) {
+    /* kepala plotter: bingkai setinggi gambar denah, tidak ambil ruang */
+    .plot-head {
+      display: block; position: absolute; inset-inline: 0; top: 0;
+      aspect-ratio: 560 / 400; pointer-events: none;
+    }
+    .plot-head i {
+      display: block; width: 1px; height: 100%; background: var(--red);
+      transform-origin: 50% 0;
+      animation: u-head-naik cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --u-plot;
+      animation-range: cover 60% cover 72%;
+    }
+    .plot-head b {
+      position: absolute; left: 0; bottom: -3px; margin-left: -3px;
+      display: block; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--red); transform-origin: 50% 50%;
+      animation: u-head-titik cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --u-plot;
+      animation-range: cover 62% cover 76%;
+    }
+    .plot-head {
+      animation: u-head-sapu linear both;
+      animation-timeline: --u-plot;
+      animation-range: cover 64% cover 92%;
+    }
+
+    /* garis bantu digambar sesudah kepala lewat, satu per satu */
+    .plot-extra .pl {
+      animation: u-garis-gambar linear both;
+      animation-timeline: --u-plot;
+    }
+  }
+}
+
+@keyframes u-head-sapu { from { translate: 0 0; } to { translate: calc(100% - 1px) 0; } }
+@keyframes u-head-naik { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes u-head-titik { from { scale: 0; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes u-garis-gambar { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }

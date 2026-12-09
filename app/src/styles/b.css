@@ -223,3 +223,29 @@ input[type="range"] { width: 100%; height: 22px; accent-color: var(--stamp); }
   font-family: ui-monospace, monospace; font-size: 0.56rem; letter-spacing: 0.08em;
   text-transform: uppercase; color: oklch(52% 0.01 60);
 }
+
+/* ── gerak: B · bertumpuk (kartu pekerjaan, tanpa dipaku) ──
+   Versi kecil dari "kartu bertumpuk": tiap baris pekerjaan punya timeline
+   sendiri di pembungkusnya. Saat lewat tengah layar kartu mengecil sedikit,
+   miring sangat kecil, dan memudar ke belakang sementara kartu berikutnya naik
+   menutupinya. Tata letaknya tidak diubah dan tidak ada yang ditempel.
+   Jatuh aman: tanpa dukungan animasi gulir atau dengan reduced-motion, kartu
+   tampil penuh seperti biasa. */
+
+.job-slot { view-timeline: --job block; }
+
+@keyframes b-job-stack {
+  from { scale: 1; rotate: 0deg; translate: 0 0; opacity: 1; }
+  to { scale: 0.9; rotate: -0.6deg; translate: 0 -18px; opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (view-timeline: --job block)) {
+    .job-slot .job {
+      transform-origin: 50% 0;
+      animation: b-job-stack linear both;
+      animation-timeline: --job;
+      animation-range: cover 35% cover 92%;
+    }
+  }
+}

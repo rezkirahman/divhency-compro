@@ -415,3 +415,66 @@ body::after {
   body::after { display: none; }
   .hero-window { scale: none; }
 }
+
+/* ── gerak: V · papan kata ──
+   Dua kata raksasa di hero berganti di tempat, seperti papan reklame mekanis:
+   tidak meluncur halus, tapi pindah satu kata tiap langkah. Tiga lapisan dengan
+   kecepatan berbeda — trak kata (steps 2 dan 3), warna neon yang menik naik
+   (steps 6), dan jarak huruf yang memanjang sekali snap (steps 2). Semuanya
+   dikendalikan posisi gulir, jadi bisa ditahan dan dibalik.
+
+   Keadaan dasar = kata aslinya. Reel hanya muncul kalau peramban mendukung
+   animasi gulir bernama dan pengguna tidak meminta gerak dikurangi. */
+
+.hero-reel { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-word--top { view-timeline: --v-board-top block; }
+  .hero-word--bottom { view-timeline: --v-board-bot block; }
+
+  @supports ((animation-timeline: view()) and (view-timeline: --v-board-top block)) {
+    /* teks biasa tetap ada (transparan) supaya susunan huruf hero tidak bergeser */
+    .hero-word-plain { opacity: 0; }
+
+    /* jendela reel: setinggi satu baris, rata tengah pada kotak kata, isi
+       berlebih disembunyikan. Ditumpuk di atas teks biasa, tidak ambil ruang. */
+    .hero-reel {
+      display: block; position: absolute; inset-inline: 0; top: 50%;
+      height: 1.08em; overflow: clip; translate: 0 -50%;
+    }
+    .hero-reel-in { display: block; }
+    .hero-reel-in > span { display: block; height: 1.08em; line-height: 1.08; }
+
+    @keyframes v-board-flip { from { translate: 0 0; } to { translate: 0 -75%; } }
+    @keyframes v-board-flip3 { from { translate: 0 0; } to { translate: 0 -2.16em; } }
+    @keyframes v-board-neon { from { color: var(--violet); } to { color: var(--violet-bright); } }
+    @keyframes v-board-lebar { from { letter-spacing: -0.055em; } to { letter-spacing: -0.02em; } }
+
+    .hero-word--top .hero-reel-in {
+      animation: v-board-flip3 steps(2, jump-end) both, v-board-lebar steps(2, jump-end) both;
+      animation-timeline: --v-board-top, --v-board-top;
+      animation-range: cover 86% cover 99%, cover 88% cover 99%;
+    }
+    .hero-word--top .hero-reel-in > span {
+      animation: v-board-neon steps(6, jump-end) both;
+      animation-timeline: --v-board-top;
+      animation-range: cover 90% cover 100%;
+    }
+
+    .hero-word--bottom .hero-reel-in {
+      animation: v-board-flip steps(3, jump-end) both, v-board-lebar steps(2, jump-end) both;
+      animation-timeline: --v-board-bot, --v-board-bot;
+      animation-range: cover 62% cover 90%, cover 54% cover 94%;
+    }
+    .hero-word--bottom .hero-reel-in > span {
+      animation: v-board-neon steps(6, jump-end) both;
+      animation-timeline: --v-board-bot;
+      animation-range: cover 58% cover 98%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reel { display: none; }
+  .hero-word-plain { opacity: 1; }
+}

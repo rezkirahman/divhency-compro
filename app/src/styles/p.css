@@ -214,3 +214,70 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--pin); }
 @keyframes po-rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
 @keyframes po-rise2 { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
 @keyframes po-map { from { opacity: 0; scale: 0.93; filter: saturate(0.3) contrast(0.9); } to { opacity: 1; scale: 1; filter: saturate(1) contrast(1); } }
+
+/* ── gerak: P · sorotan menyapu (dikendalikan gulir) ──
+   Lampu sorot berjalan melintasi peta mengikuti gulir: peta menggelap di luar
+   sorotan, cahayanya sendiri menyapu dengan jangkauan lain, dan nada peta pulih
+   dari pucat. Sorotan itu bolak-balik — seperti lampu yang mencari, bukan lampu
+   yang lewat sekali. Denyut pin (p-pulse) tidak disentuh: lapisan ini di atas
+   peta, bukan di dalam SVG-nya.
+   Jatuh aman: tanpa dukungan animasi gulir atau dengan reduced-motion, lapisan
+   tidak dipasang sama sekali dan peta tampil bersih seperti semula. */
+
+.map { view-timeline: --map block; }
+.map-view { position: relative; isolation: isolate; }
+.map-shade, .map-glow { display: none; }
+
+@keyframes p-spot-mask {
+  0% { -webkit-mask-position: 100% 0%; mask-position: 100% 0%; }
+  44% { -webkit-mask-position: 0% 100%; mask-position: 0% 100%; }
+  56% { -webkit-mask-position: 0% 100%; mask-position: 0% 100%; }
+  100% { -webkit-mask-position: 100% 0%; mask-position: 100% 0%; }
+}
+@keyframes p-spot-light {
+  0% { background-position: 100% 0%; }
+  44% { background-position: 0% 100%; }
+  56% { background-position: 0% 100%; }
+  100% { background-position: 100% 0%; }
+}
+@keyframes p-spot-focus { from { scale: 1.16; } to { scale: 1; } }
+@keyframes p-map-tone {
+  from { filter: saturate(0.4) contrast(0.94) brightness(0.92); }
+  to { filter: saturate(1) contrast(1) brightness(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (view-timeline: --map block)) {
+    /* lapisan gelap di luar sorotan */
+    .map-shade {
+      display: block; position: absolute; inset: 0; pointer-events: none;
+      background: oklch(24% 0.012 250 / 0.28);
+      -webkit-mask-image: radial-gradient(26% 34% at 50% 50%, transparent 0 30%, #000 70%);
+      mask-image: radial-gradient(26% 34% at 50% 50%, transparent 0 30%, #000 70%);
+      -webkit-mask-size: 200% 140%; mask-size: 200% 140%;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+      -webkit-mask-position: 100% 0%; mask-position: 100% 0%;
+      animation: p-spot-mask linear both;
+      animation-timeline: --map;
+      animation-range: cover 36% cover 100%;
+    }
+    /* cahaya sorotannya sendiri — menyapu dengan jangkauan berbeda */
+    .map-glow {
+      display: block; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(22% 28% at 50% 50%, oklch(100% 0 0 / 0.42) 0 10%, oklch(100% 0 0 / 0.12) 48%, transparent 72%) no-repeat;
+      background-size: 200% 140%;
+      background-position: 100% 0%;
+      mix-blend-mode: screen;
+      filter: blur(2px);
+      animation: p-spot-light linear both, p-spot-focus cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: --map, --map;
+      animation-range: cover 36% cover 100%, cover 40% cover 92%;
+    }
+    /* peta sendiri: pucat saat masuk, pulih saat sorotan lewat */
+    .map svg {
+      animation: p-map-tone linear both;
+      animation-timeline: --map;
+      animation-range: cover 24% cover 80%;
+    }
+  }
+}

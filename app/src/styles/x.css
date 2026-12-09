@@ -537,3 +537,37 @@ body::after {
 @keyframes xo-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes xo-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes xo-zoom { from { scale: 1.14; } to { scale: 1; } }
+
+/* ── gerak: X — tirai delapan ──
+   Foto hero dibungkus delapan panel kertas arah X. Panel terbuka bergantian
+   mengikuti posisi gulir; di belakangnya foto mengecil dari 1,14 ke 1.
+   Dua lapisan, dua jangkauan, satu kurva linear supaya gerak terasa terukur.
+   Keadaan dasar = selesai: panel sudah terbuka, foto sudah skala 1. */
+.x-curtain {
+  position: relative; display: block; overflow: clip;
+  view-timeline: --x-curtain block;
+}
+.x-curtain-zoom { display: block; }
+.x-slat {
+  position: absolute; inset-block: 0; width: 12.5%;
+  left: calc(var(--i) * 12.5%);
+  background: var(--paper);
+  translate: 0 -101%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (view-timeline: --x-curtain block)) {
+    .x-slat {
+      animation: x-slat-up linear both;
+      animation-timeline: --x-curtain;
+    }
+    .x-curtain-zoom {
+      animation: x-curtain-in linear both;
+      animation-timeline: --x-curtain;
+      animation-range: cover 0% cover 55%;
+    }
+  }
+}
+@keyframes x-slat-up { from { translate: 0 0; } to { translate: 0 -101%; } }
+@keyframes x-curtain-in { from { scale: 1.14; } to { scale: 1; } }

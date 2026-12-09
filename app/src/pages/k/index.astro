@@ -1,5 +1,9 @@
 ---
 import Layout from '../../layouts/K.astro';
+
+// Isi pita: kata yang sudah ada di halaman ini.
+const pita = ['Booth', 'Panggung', 'Interior', 'Custom', 'Sejak 1998', 'Jakarta'];
+const pitaPanjang = Array(5).fill(pita).flat();
 ---
 <Layout edition="Edisi 01" title="DIVHENCY — Booth, panggung, interior | Jakarta" description="Booth pameran, panggung, dan interior. Digambar dulu, diproduksi di workshop Tebet, dipasang tim sendiri. Jakarta, sejak 1998.">
 <header class="masthead">
@@ -90,6 +94,12 @@ import Layout from '../../layouts/K.astro';
       </figure>
     </div>
   </section>
+
+  <div class="kband" aria-hidden="true">
+    <div class="kband-row kband-row--a">{pitaPanjang.map((kata) => <span>{kata}</span>)}</div>
+    <div class="kband-row kband-row--b">{pitaPanjang.map((kata) => <span>{kata}</span>)}</div>
+    <i class="kband-rule"></i>
+  </div>
 
   <hr class="rule">
 

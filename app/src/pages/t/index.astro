@@ -1,5 +1,9 @@
 ---
 import Layout from '../../layouts/T.astro';
+
+// roda tahun: tiap kolom berisi satu putaran penuh 0–9, mulai dari digit
+// tujuannya, jadi keadaan awal dan akhir sama-sama 1998.
+const tahun = [1, 9, 9, 8];
 ---
 <Layout title="DIVHENCY — Booth, panggung, interior | Jakarta" description="Booth pameran, panggung, dan interior. Arsip pekerjaan sejak 1998. Digambar, diproduksi di workshop Tebet, dipasang tim sendiri.">
 <header class="top">
@@ -90,6 +94,22 @@ import Layout from '../../layouts/T.astro';
         <tr><th scope="row">05</th><td>Panggung &amp; dekorasi</td><td>Jakarta</td><td>Panggung</td><td class="red">Selesai</td></tr>
       </tbody>
     </table>
+
+    <div class="year-plate">
+      <span class="mono">Sejak</span>
+      <div class="year-odo">
+        <p class="year-odo-plain">1998</p>
+        <div class="year-odo-wheel" aria-hidden="true">
+          {tahun.map((d, i) => (
+            <span class="year-col">
+              <span class="year-col-in" style={`animation-range: cover ${8 + i * 4}% cover ${62 + i * 8}%`}>{[...Array(11).keys()].map((k) => <span>{(d + k) % 10}</span>)}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <span class="mono">Jakarta</span>
+      <i class="year-rule" aria-hidden="true"></i>
+    </div>
   </section>
 
   <section class="wrap section" id="layanan">

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/X.astro';
+const slats = [0, 1, 2, 3, 4, 5, 6, 7];
 ---
 <Layout title="DIVHENCY — Booth, panggung, interior | Jakarta" description="Booth pameran, panggung, dan fit-out interior. Workshop sendiri di Tebet. Desain 3D dan RAB sebelum produksi.">
 <div class="topbar">
@@ -36,7 +37,14 @@ import Layout from '../../layouts/X.astro';
       </dl>
     </div>
     <figure class="hero-plate">
-      <img src="/assets/booth.jpg" alt="Booth pameran Hydro dengan rak display dan area demo." width="769" height="400">
+      <span class="x-curtain">
+        <span class="x-curtain-zoom">
+          <img src="/assets/booth.jpg" alt="Booth pameran Hydro dengan rak display dan area demo." width="769" height="400">
+        </span>
+        {slats.map((i) => (
+          <span class="x-slat" style={`--i:${i}; animation-range: entry ${4 + i * 3}% cover ${40 + i * 4}%`} aria-hidden="true"></span>
+        ))}
+      </span>
       <figcaption>Booth Hydro, Jakarta. Struktur, finishing, listrik, instalasi.</figcaption>
     </figure>
   </section>
