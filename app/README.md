@@ -20,7 +20,7 @@ SEO company profile.
 
 | Kode | Nama | Nada | Rujukan |
 |---|---|---|---|
-| X | Lembar | Terang, padat, komersial | Halaman penjualan B2B |
+| X | Lembar | Lembar gambar kerja: kertas ber-grid, garis ukur, blok judul | Gambar kerja / DED |
 | Y | Urutan | Gelap, sinematik, satu proyek satu layar | Situs arsitektur pemenang award |
 | Z | Katalog | Kertas, garis 2px, seperti toko | Katalog produk |
 | W | Rangka | Hitam pekat, satu aksen oranye, tipografi raksasa | adm Design & Build |

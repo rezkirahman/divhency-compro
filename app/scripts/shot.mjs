@@ -85,6 +85,20 @@ try {
   await send('Page.enable');
   await sleep(1800);
 
+  // Peramban headless tidak bisa lebih sempit dari ~500px.
+  // Lebar layar kecil harus dipaksa lewat DevTools.
+  const lebar = Number(process.env.SHOT_WIDTH || 0);
+  const tinggi = Number(process.env.SHOT_HEIGHT || 900);
+  if (lebar) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: lebar,
+      height: tinggi,
+      deviceScaleFactor: 2,
+      mobile: true,
+    });
+    await sleep(700);
+  }
+
   const expr = `(() => {
     document.documentElement.style.scrollBehavior = 'auto';
     const p = ${JSON.stringify(String(posisi))};
