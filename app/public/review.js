@@ -7,7 +7,8 @@
     { id: 'w', name: 'Rangka', sub: 'Struktural' },
     { id: 'v', name: 'Bingkai', sub: 'Neon' },
     { id: 'u', name: 'Cetak Biru', sub: 'Gambar kerja' },
-    { id: 't', name: 'Arsip', sub: 'Lembar kontak' }
+    { id: 't', name: 'Arsip', sub: 'Lembar kontak' },
+    { id: 'k', name: 'Kabar', sub: 'Koran' }
   ];
 
   var script = document.currentScript;
@@ -37,7 +38,7 @@
 
   var list = document.createElement('nav');
   list.className = 'rb-list';
-  list.setAttribute('aria-label', 'Tujuh desain');
+  list.setAttribute('aria-label', 'Delapan desain');
 
   var active = null;
   dirs.forEach(function (d) {
@@ -63,7 +64,7 @@
 
   var pickName = active ? active.name : 'Lembar';
   var pickId = active ? active.id.toUpperCase() : 'X';
-  var msg = 'Halo DIVHENCY, saya sudah lihat tujuh desain. Kami pilih desain ' +
+  var msg = 'Halo DIVHENCY, saya sudah lihat delapan desain. Kami pilih desain ' +
     pickId + ' — ' + pickName + '.';
   var pick = document.createElement('a');
   pick.className = 'rb-pick';

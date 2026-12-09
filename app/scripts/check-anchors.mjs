@@ -57,4 +57,4 @@ console.log(problems.length ? 'MASALAH:\n' + [...new Set(problems)].map((p) => '
 // Simulasi resolusi tautan bar pemilih dari halaman sedalam apa pun.
 const rootUrl = 'http://localhost:4321/';
 const designAt = (id) => new URL(id + '/', rootUrl).href;
-console.log('\nbar pemilih ->', ['x', 'y', 'z', 'w', 'v', 'u', 't'].map(designAt).join('  '), '| home', rootUrl);
+console.log('\nbar pemilih ->', ['x', 'y', 'z', 'w', 'v', 'u', 't', 'k'].map(designAt).join('  '), '| home', rootUrl);

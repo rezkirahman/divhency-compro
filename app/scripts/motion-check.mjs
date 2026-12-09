@@ -103,6 +103,11 @@ const CASES = [
     probe: ['.spec-table tbody tr:nth-child(2)', '.plate', '.calc-form', '.faq details'],
   },
   {
+    name: 'K kabar',
+    path: '/k/',
+    probe: ['.photo', '.ad:nth-child(2)', '.coupon', '.qa details'],
+  },
+  {
     name: 'T arsip',
     path: '/t/',
     probe: ['.frame:nth-child(3)', '.svc li:nth-child(2)', '.step:nth-child(2)', '.result'],
