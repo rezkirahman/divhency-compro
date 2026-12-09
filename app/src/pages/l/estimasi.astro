@@ -1,0 +1,126 @@
+---
+import Layout from '../../layouts/L.astro';
+---
+<Layout title="Hitung estimasi biaya booth dan panggung | DIVHENCY" description="Hitung dalam tiga langkah: jenis pekerjaan, finishing, durasi. Hasilnya rentang awal untuk anggaran.">
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="/l/">DIVHENCY<span>.</span></a>
+    <nav aria-label="Navigasi utama">
+      <a href="/l/#karya">Karya</a>
+      <a href="/l/#layanan">Layanan</a>
+      <a href="/l/#hitung">Hitung</a>
+      <a href="/l/proyek/">Studi kasus</a>
+    </nav>
+    <a class="pill" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20ingin%20minta%20penawaran.">Konsultasi</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap section">
+    <div class="page-head">
+      <div>
+        <p class="mono">HITUNG</p>
+        <h1 style="margin-top: 10px;">Hitung estimasi biaya</h1>
+        <p>Tiga langkah singkat. Hasilnya rentang awal, bukan penawaran.</p>
+      </div>
+    </div>
+
+    <div class="steps" style="margin-top: clamp(16px, 3vw, 28px);">
+      <input type="radio" name="step" id="s1" checked>
+      <input type="radio" name="step" id="s2">
+      <input type="radio" name="step" id="s3">
+      <div class="step-bar"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+
+      <div class="step-panel p1">
+        <p class="label">LANGKAH 1 DARI 3</p>
+        <h3>Pekerjaan apa?</h3>
+        <div class="field">
+          <label for="k-jenis">Jenis pekerjaan</label>
+          <select id="k-jenis">
+            <option value="booth">Booth pameran</option>
+            <option value="panggung">Panggung &amp; backdrop</option>
+            <option value="interior">Interior</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="lh"><label for="k-luas">Luas area</label><span class="val"><output id="k-luas-num" for="k-luas">36</output> m²</span></div>
+          <input type="range" id="k-luas" min="6" max="200" step="1" value="36">
+        </div>
+        <div class="step-nav"><label class="next" for="s2">Lanjut →</label></div>
+      </div>
+
+      <div class="step-panel p2">
+        <p class="label">LANGKAH 2 DARI 3</p>
+        <h3>Seberapa rapi?</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="k-tier">Finishing</label>
+            <select id="k-tier">
+              <option value="standard">Standard</option>
+              <option value="premium">Premium</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="k-kota">Kota</label>
+            <select id="k-kota">
+              <option value="jakarta">Jakarta</option>
+              <option value="bandung">Bandung</option>
+              <option value="surabaya">Surabaya</option>
+              <option value="luar">Luar Jawa</option>
+            </select>
+          </div>
+        </div>
+        <div class="step-nav"><label for="s1">← Kembali</label><label class="next" for="s3">Lanjut →</label></div>
+      </div>
+
+      <div class="step-panel p3">
+        <p class="label">LANGKAH 3 DARI 3</p>
+        <h3>Berapa hari?</h3>
+        <div class="field" data-row="hari">
+          <div class="lh"><label for="k-hari">Durasi acara</label><span class="val"><output id="k-hari-num" for="k-hari">3</output> hari</span></div>
+          <input type="range" id="k-hari" min="1" max="7" step="1" value="3">
+        </div>
+        <div class="result">
+          <p class="mono">PERKIRAAN</p>
+          <p class="result-big" id="k-range">Rp 60,5 – 82,0 jt</p>
+          <div id="k-rincian"></div>
+          <p class="fine">Rentang awal, bukan penawaran resmi. Tarif indikatif.</p>
+          <a class="pill" id="k-wa" href="https://wa.me/6281311200020">Kirim ke WhatsApp</a>
+          <div class="step-nav"><label for="s2">← Kembali</label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head">
+      <h2>Patokan ukuran</h2>
+      <p>Angka di bawah memakai tarif kalkulator di atas. Bukan penawaran.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Pekerjaan</th><th>Ukuran</th><th>Estimasi</th></tr></thead>
+        <tbody>
+          <tr><td>Booth modular</td><td>9 m²</td><td>Rp 15 – 20,5 jt</td></tr>
+          <tr><td>Booth custom</td><td>36 m²</td><td>Rp 60,5 – 82 jt</td></tr>
+          <tr><td>Panggung &amp; backdrop</td><td>18 × 9 m</td><td>Rp 163 – 221 jt</td></tr>
+          <tr><td>Fit-out kafe</td><td>45 m²</td><td>Rp 91,8 – 124 jt</td></tr>
+          <tr><td>Fit-out kantor</td><td>220 m²</td><td>Rp 448 – 607 jt</td></tr>
+          <tr><td>Custom build</td><td>—</td><td>Minta penawaran</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>DIVHENCY · Design &amp; Build · Jakarta, sejak 1998</p>
+    <p>0813-11-2000-20 · <a href="mailto:divhency@yahoo.co.id">divhency@yahoo.co.id</a></p>
+    <p><a href="/l/">Beranda</a> · <a href="/l/proyek/">Studi kasus</a></p>
+  </div>
+</footer>
+
+<script is:inline src="/calc.js" defer></script>
+</Layout>

@@ -103,6 +103,11 @@ const CASES = [
     probe: ['.spec-table tbody tr:nth-child(2)', '.plate', '.calc-form', '.faq details'],
   },
   {
+    name: 'L alur',
+    path: '/l/',
+    probe: ['.rail figure', '.stack .card', '.fact', '.tbl-wrap'],
+  },
+  {
     name: 'P peta',
     path: '/p/',
     probe: ['.place:nth-child(2)', '.legend-item:nth-child(3)', '.panel', '.qa details'],
