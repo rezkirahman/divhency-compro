@@ -1,0 +1,408 @@
+/* GERAK — sepuluh contoh gerak untuk DIVHENCY.
+
+   Aturan main halaman ini: setiap gerakan harus mengubah lebih dari satu hal,
+   dengan kecepatan yang berbeda, dan dikendalikan posisi gulir (bukan waktu).
+   Karena dikendalikan gulir, semuanya bisa dibalik: geser ke atas, geraknya
+   mundur. Itu yang membuat gerak terasa menyatu dengan halaman, bukan tempelan.
+
+   Prinsip jatuh-aman: keadaan dasar (tanpa @supports) adalah keadaan SELESAI.
+   Peramban yang tidak mendukung animasi gulir tetap melihat halaman utuh. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --paper: oklch(97.4% 0.006 95);
+  --paper-2: oklch(93.4% 0.008 90);
+  --ink: oklch(20% 0.012 265);
+  --ink-2: oklch(37% 0.012 265);
+  --muted: oklch(55% 0.01 265);
+  --line: oklch(20% 0.012 265 / 0.14);
+  --line-2: oklch(20% 0.012 265 / 0.32);
+  --accent: oklch(54% 0.19 30);
+  --accent-ink: oklch(30% 0.09 30);
+  --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* pegas: naik lewat 1 (1.163), lalu mengendap. Ini yang bikin gerak
+     terasa punya massa, bukan sekadar meluncur. */
+  --spring: linear(
+    0, 0.009 0.9%, 0.035 1.8%, 0.078 2.8%, 0.163 4.1%, 0.28 5.6%,
+    0.428 7.3%, 0.604 9.3%, 0.798 11.6%, 0.961 13.9%, 1.077 16.2%,
+    1.145 18.4%, 1.163 20.6%, 1.139 23.5%, 1.088 27.1%, 1.036 31.4%,
+    0.997 36.6%, 0.981 42.6%, 0.988 50.8%, 0.998 61.7%, 1
+  );
+  --ease: var(--out);
+}
+
+html { background: var(--paper); scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font); font-size: 1rem; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 44px); }
+.mono { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--muted); }
+
+/* garis kemajuan di atas — dikendalikan gulir seluruh halaman */
+.progress {
+  position: fixed; inset-inline: 0; top: 0; height: 2px; z-index: 60;
+  background: var(--accent); transform-origin: 0 50%; scale: 0 1;
+}
+@supports (animation-timeline: scroll()) {
+  .progress { animation: prog linear both; animation-timeline: scroll(root block); }
+}
+@keyframes prog { to { scale: 1 1; } }
+
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--paper) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1240px; margin-inline: auto; padding: 11px clamp(16px, 4vw, 44px); display: flex; align-items: center; gap: 18px; }
+.brand { font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+.back { font-size: 0.8rem; text-decoration: none; border-bottom: 1px solid var(--line-2); }
+.top p { margin-left: auto; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+
+/* ---------- pembuka: enam baris yang naik, satu garis yang tumbuh ---------- */
+
+.hero { padding-block: clamp(56px, 11vw, 140px) clamp(40px, 7vw, 90px); }
+.hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(20px, 3vw, 34px); }
+.hero-eyebrow span { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.hero-eyebrow i { display: block; height: 1px; flex: 1; background: var(--line-2); transform-origin: 0 50%; }
+
+.hero-line { display: block; overflow: hidden; }
+.hero-line > span {
+  display: block; font-size: clamp(2.6rem, 0.6rem + 9vw, 8.4rem);
+  font-weight: 800; letter-spacing: -0.045em; line-height: 0.92;
+}
+.hero-line > span > em { font-style: normal; color: var(--accent); }
+.hero-sub { margin-top: clamp(20px, 3vw, 34px); max-width: 56ch; color: var(--ink-2); font-size: clamp(1rem, 0.9rem + 0.4vw, 1.18rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line > span { animation: hero-up 1150ms var(--spring) both; }
+  .hero-line:nth-child(1) > span { animation-delay: 40ms; }
+  .hero-line:nth-child(2) > span { animation-delay: 130ms; }
+  .hero-line:nth-child(3) > span { animation-delay: 220ms; }
+  .hero-eyebrow i { animation: grow-x 900ms var(--out) 520ms both; }
+  .hero-sub { animation: hero-up 900ms var(--out) 360ms both; }
+}
+@keyframes hero-up { from { opacity: 0; translate: 0 100%; } to { opacity: 1; translate: 0 0; } }
+@keyframes grow-x { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* ---------- kerangka tiap contoh ---------- */
+
+.spec { padding-block: clamp(44px, 7vw, 92px); border-top: 1px solid var(--line); }
+.spec-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; margin-bottom: clamp(20px, 3vw, 32px); align-items: baseline; }
+.spec-head b { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--accent); padding-top: 0.5em; }
+.spec-head h2 { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.4rem); }
+.spec-head p { grid-column: 2; color: var(--ink-2); max-width: 62ch; font-size: 0.95rem; }
+
+.stage { position: relative; border: 1px solid var(--line); background: var(--paper-2); overflow: hidden; }
+.stage.noir { background: var(--ink); border-color: var(--ink); }
+
+/* ---------- 01 · tirai delapan ---------- */
+
+.slats { position: relative; aspect-ratio: 16 / 9; overflow: hidden; view-timeline: --slats block; }
+.slats img { width: 100%; height: 100%; object-fit: cover; }
+.slat {
+  position: absolute; top: 0; bottom: 0; width: 12.5%;
+  left: calc(var(--i) * 12.5%);
+  background: var(--paper-2);
+  translate: 0 -101%;
+}
+@supports ((animation-timeline: view()) and (view-timeline: --slats block)) {
+  .slat { animation: slat-up linear both; animation-timeline: --slats; }
+  .slats img { animation: slats-img linear both; animation-timeline: --slats; animation-range: cover 0% cover 55%; }
+}
+@keyframes slat-up { from { translate: 0 0; } to { translate: 0 -101%; } }
+@keyframes slats-img { from { scale: 1.14; } to { scale: 1; } }
+
+/* ---------- 02 · tipografi terbelah ---------- */
+
+.type { padding: clamp(28px, 5vw, 64px); background: var(--paper); view-timeline: --type block; }
+.type-line { overflow: hidden; }
+.type-line > span {
+  display: block; font-size: clamp(1.9rem, 0.4rem + 5.4vw, 4.6rem);
+  font-weight: 800; letter-spacing: -0.045em; line-height: 1.02;
+}
+.type-word { display: inline-block; }
+.type-line > span > em { font-style: normal; color: var(--accent); }
+.type-rule { margin-top: clamp(18px, 2.6vw, 30px); height: 2px; background: var(--accent); transform-origin: 0 50%; }
+
+@supports ((animation-timeline: view()) and (view-timeline: --type block)) {
+  .type-line > span { animation: type-up linear both; animation-timeline: --type; }
+  .type-rule { animation: type-rule linear both; animation-timeline: --type; animation-range: entry 20% cover 70%; }
+  .type-word { animation: word-up linear both; animation-timeline: --type; }
+}
+@keyframes type-up { from { opacity: 0; translate: 0 105%; } to { opacity: 1; translate: 0 0; } }
+@keyframes word-up { from { translate: 0 60%; } to { translate: 0 0; } }
+@keyframes type-rule { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* ---------- 03 · gambar bernapas (lapisan berbeda kecepatan) ---------- */
+
+.breath { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: oklch(88% 0.01 90); view-timeline: --breath block; }
+.breath > img { width: 100%; height: 100%; object-fit: cover; scale: 1; }
+.breath-shine {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(104deg, transparent 38%, oklch(100% 0 0 / 0.55) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%; background-position: -120% 0;
+  mix-blend-mode: screen;
+}
+.breath-cap {
+  position: absolute; inset-inline: 0; bottom: 0;
+  padding: clamp(12px, 2vw, 20px) clamp(14px, 2.4vw, 26px);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  background: color-mix(in oklab, var(--paper) 86%, transparent);
+  backdrop-filter: blur(6px); border-top: 1px solid var(--line);
+  translate: 0 0;
+}
+.breath-cap b { font-size: 0.95rem; }
+.breath-cap span { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+.breath-edge { position: absolute; inset-block: 0; left: 0; width: 3px; background: var(--accent); transform-origin: 50% 0; }
+
+@supports ((animation-timeline: view()) and (view-timeline: --breath block)) {
+  .breath > img { animation: breath-img linear both; animation-timeline: --breath; animation-range: cover 0% cover 100%; }
+  .breath-shine { animation: shine linear both; animation-timeline: --breath; animation-range: entry 0% cover 90%; }
+  .breath-cap { animation: cap-up linear both; animation-timeline: --breath; animation-range: entry 18% cover 62%; }
+  .breath-edge { animation: edge-y linear both; animation-timeline: --breath; animation-range: entry 4% entry 64%; }
+}
+@keyframes breath-img { from { scale: 1.32; translate: 0 -4%; } to { scale: 1; translate: 0 0; } }
+@keyframes shine { to { background-position: 220% 0; } }
+@keyframes cap-up { from { translate: 0 100%; } to { translate: 0 0; } }
+@keyframes edge-y { from { scale: 1 0; } to { scale: 1 1; } }
+
+/* ---------- 04 · pita tergulir (dua arah, ikut gulir) ---------- */
+
+.tape { overflow: hidden; padding-block: clamp(12px, 2vw, 22px); background: var(--ink); color: var(--paper); view-timeline: --tape block; }
+.tape-track { display: flex; align-items: center; gap: 0.5em; width: max-content; padding-inline: 0.25em; }
+.tape-track > span {
+  font-size: clamp(1.5rem, 0.8rem + 3vw, 3.1rem); font-weight: 800;
+  letter-spacing: -0.04em; text-transform: uppercase; white-space: nowrap;
+}
+.tape-track > span::after { content: "·"; margin-left: 0.5em; color: var(--accent); }
+.tape-track--b { opacity: 0.42; }
+.tape-track--b > span { font-weight: 400; font-variation-settings: "wdth" 78; }
+
+@supports ((animation-timeline: view()) and (view-timeline: --tape block)) {
+  .tape-track--a { animation: tape-left linear both; animation-timeline: --tape; animation-range: cover 0% cover 100%; }
+  .tape-track--b { animation: tape-right linear both; animation-timeline: --tape; animation-range: cover 0% cover 100%; }
+}
+@keyframes tape-left { from { translate: 0 0; } to { translate: -34% 0; } }
+@keyframes tape-right { from { translate: -34% 0; } to { translate: 0 0; } }
+
+/* ---------- 05 · rel berpin (bagian dipaku, galeri lewat) ---------- */
+
+.pin { view-timeline: --pin block; height: 300vh; position: relative; }
+.pin-in { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.track { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); padding-inline: clamp(16px, 4vw, 44px); width: max-content; }
+.track figure { margin: 0; width: clamp(220px, 44vw, 620px); flex: none; }
+.track img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.track figcaption { margin-top: 10px; display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 0.68rem; color: var(--ink-2); }
+.pin-bar { position: absolute; inset-inline: clamp(16px, 4vw, 44px); bottom: 26px; height: 2px; background: var(--line-2); }
+.pin-bar span { display: block; height: 100%; background: var(--accent); transform-origin: 0 50; scale: 0 1; }
+.pin-count { position: absolute; left: clamp(16px, 4vw, 44px); bottom: 40px; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-2); }
+
+@supports ((animation-timeline: view()) and (view-timeline: --pin block)) {
+  .track { animation: pin-x linear both; animation-timeline: --pin; animation-range: contain 0% contain 100%; }
+  .pin-bar span { animation: prog2 linear both; animation-timeline: --pin; animation-range: contain 0% contain 100%; }
+  .track figure > img { animation: pin-img linear both; animation-timeline: --pin; animation-range: contain 0% contain 100%; }
+}
+@keyframes pin-x {
+  from { translate: 0 0; transform: skewX(-2.6deg); }
+  to { translate: calc(-100% + 100vw) 0; transform: skewX(0deg); }
+}
+@keyframes pin-img { from { filter: saturate(0.55) contrast(0.95); } to { filter: saturate(1) contrast(1); } }
+@keyframes prog2 { to { scale: 1 1; } }
+
+/* ---------- 06 · angka bergulir ---------- */
+
+.odo-row { display: flex; align-items: flex-end; gap: clamp(20px, 4vw, 56px); flex-wrap: wrap; padding: clamp(28px, 5vw, 64px); background: var(--paper); view-timeline: --odo block; }
+.odo { display: none; gap: 0.06em; font-size: clamp(3rem, 1rem + 9vw, 8rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.odo-plain { display: block; font-size: clamp(3rem, 1rem + 9vw, 8rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.odo-col { height: 1em; overflow: hidden; }
+.odo-col ul { margin: 0; padding: 0; list-style: none; translate: 0 calc(var(--d) * -10%); }
+.odo-col li { height: 1em; line-height: 1; }
+.odo-note { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); padding-bottom: 0.7em; }
+
+@supports ((animation-timeline: view()) and (view-timeline: --odo block)) {
+  .odo-plain { display: none; }
+  .odo { display: flex; }
+  .odo-col ul { translate: 0 0; animation: roll linear both; animation-timeline: --odo; }
+}
+@keyframes roll { from { translate: 0 0; } to { translate: 0 calc(var(--d) * -10%); } }
+
+/* ---------- 07 · garis tergambar ---------- */
+
+.plan-wrap { position: relative; padding: clamp(18px, 3vw, 40px); background: var(--paper); view-timeline: --plan block; }
+.plan { width: 100%; height: auto; display: block; }
+.plan path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.plan path.thin { stroke-width: 0.7; stroke: var(--muted); }
+.plan-head { position: absolute; inset-block: clamp(18px, 3vw, 40px); inset-inline: clamp(18px, 3vw, 40px); pointer-events: none; }
+.plan-head i { display: block; width: 1px; height: 100%; background: var(--accent); }
+.plan-head b { position: absolute; top: -2px; left: 0; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: var(--accent); }
+
+@supports ((animation-timeline: view()) and (view-timeline: --plan block)) {
+  .plan path { animation: draw linear both; animation-timeline: --plan; }
+  .plan-head { animation: head-x linear both; animation-timeline: --plan; animation-range: entry 0% cover 85%; }
+}
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes head-x { from { translate: 0 0; } to { translate: 100% 0; } }
+
+/* ---------- 08 · sorotan menyapu ---------- */
+
+.spot { position: relative; overflow: hidden; padding: clamp(56px, 9vw, 120px) clamp(20px, 4vw, 56px); background: oklch(16% 0.014 265); color: oklch(96% 0.005 95); isolation: isolate; view-timeline: --spot block; }
+.spot::before {
+  content: ""; position: absolute; inset: -30%; z-index: -1;
+  background: radial-gradient(38% 46% at 50% 50%, oklch(100% 0 0 / 0.30), transparent 70%) no-repeat;
+  background-size: 220% 120%; background-position: -40% 50%;
+}
+.spot::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.5;
+  background: repeating-linear-gradient(96deg, oklch(100% 0 0 / 0.05) 0 1px, transparent 1px 7px);
+}
+.spot h3 { font-size: clamp(1.6rem, 0.8rem + 3.4vw, 3.4rem); max-width: 22ch; }
+.spot p { margin-top: 16px; max-width: 54ch; color: oklch(84% 0.008 95); }
+.spot-meta { margin-top: clamp(26px, 4vw, 46px); display: flex; gap: clamp(18px, 3vw, 42px); flex-wrap: wrap; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: oklch(76% 0.01 95); }
+.spot-meta b { display: block; font-family: var(--font); font-size: 1.05rem; letter-spacing: -0.02em; text-transform: none; color: oklch(97% 0.004 95); margin-top: 2px; }
+
+@supports ((animation-timeline: view()) and (view-timeline: --spot block)) {
+  .spot::before { animation: spot-sweep linear both; animation-timeline: --spot; animation-range: cover 0% cover 100%; }
+  .spot h3 { animation: spot-in linear both; animation-timeline: --spot; animation-range: entry 6% cover 46%; }
+  .spot p, .spot-meta { animation: spot-in2 linear both; animation-timeline: --spot; animation-range: entry 14% cover 56%; }
+}
+@keyframes spot-sweep { to { background-position: 140% 50%; } }
+@keyframes spot-in { from { opacity: 0; translate: 0 26px; scale: 0.98; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes spot-in2 { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- 09 · kata berganti (papan keberangkatan) ---------- */
+
+.pin2 { view-timeline: --pin2 block; height: 260vh; position: relative; }
+.pin2-in { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; background: var(--paper-2); }
+.reel-window { width: 100%; padding-inline: clamp(16px, 4vw, 44px); font-size: clamp(1.7rem, 0.4rem + 5.2vw, 4.4rem); }
+.reel { display: flex; flex-direction: column; }
+.reel-line { height: 1.06em; display: flex; align-items: center; font-size: 1em; font-weight: 800; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; }
+.reel-line:nth-child(even) { justify-content: flex-end; color: var(--muted); }
+.reel-line b { color: var(--accent); font-family: var(--mono); font-size: 0.24em; font-weight: 500; letter-spacing: 0; margin-right: 0.9em; }
+.reel-tag { position: absolute; left: 50%; top: 24px; translate: -50% 0; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+@supports ((animation-timeline: view()) and (view-timeline: --pin2 block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reel-window { height: 1.06em; overflow: hidden; }
+    .reel { animation: reel-up steps(3, jump-end) both; animation-timeline: --pin2; animation-range: contain 0% contain 100%; }
+  }
+}
+@keyframes reel-up { from { translate: 0 0; } to { translate: 0 -75%; } }
+
+/* ---------- 10 · tombol magnetik ---------- */
+
+.btn-stage { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 40px); flex-wrap: wrap; padding: clamp(40px, 7vw, 88px) clamp(16px, 4vw, 44px); background: var(--paper); }
+
+.btn {
+  --h: 60px;
+  position: relative; display: inline-flex; align-items: center; gap: 14px;
+  height: var(--h); padding: 0 28px; border: 1px solid var(--ink);
+  border-radius: 999px; background: transparent; color: var(--ink);
+  font: 800 0.95rem/1 var(--font); letter-spacing: -0.02em; text-decoration: none;
+  overflow: hidden; isolation: isolate;
+  transition: color 380ms var(--out), border-radius 520ms var(--spring), translate 420ms var(--spring), scale 420ms var(--spring);
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink);
+  translate: 0 101%; border-radius: inherit;
+  transition: translate 520ms var(--spring);
+}
+.btn i { position: relative; display: block; width: 16px; height: 16px; overflow: hidden; }
+.btn i::before, .btn i::after { content: ""; position: absolute; inset: 0; background: currentColor; transition: translate 420ms var(--out); }
+.btn i::before { mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8h13M9 3l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
+.btn i::after { translate: -120% 0; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8h13M9 3l5 5-5 5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
+.btn:hover, .btn:focus-visible { color: var(--paper); border-radius: 14px; translate: 0 -3px; scale: 1.015; }
+.btn:hover::before, .btn:focus-visible::before { translate: 0 0; }
+.btn:hover i::before { translate: 120% 0; }
+.btn:hover i::after { translate: 0 0; }
+
+.zoom { position: relative; width: min(340px, 100%); aspect-ratio: 4 / 3; overflow: hidden; }
+.zoom img { width: 100%; height: 100%; object-fit: cover; transition: scale 900ms var(--out), filter 700ms var(--out); }
+.zoom::after {
+  content: ""; position: absolute; inset: 0; background: var(--accent); opacity: 0;
+  clip-path: circle(0% at 70% 70%); transition: clip-path 720ms var(--out), opacity 500ms var(--out);
+}
+.zoom figcaption { position: absolute; inset-inline: 0; bottom: 0; padding: 10px 14px; font-family: var(--mono); font-size: 0.66rem; color: var(--paper); background: color-mix(in oklab, var(--ink) 70%, transparent); translate: 0 100%; transition: translate 520ms var(--out); z-index: 2; }
+.zoom:hover img { scale: 1.07; filter: saturate(1.1); }
+.zoom:hover::after { opacity: 1; clip-path: circle(140% at 70% 70%); }
+.zoom:hover figcaption { translate: 0 0; }
+
+/* ---------- penutup ---------- */
+
+.close { background: var(--ink); color: var(--paper); overflow: hidden; view-timeline: --close block; }
+.close-in { padding: clamp(64px, 12vw, 160px) clamp(16px, 4vw, 44px) clamp(48px, 8vw, 96px); }
+.close h2 { font-size: clamp(2.4rem, 0.6rem + 8vw, 7rem); letter-spacing: -0.05em; line-height: 0.9; }
+.close h2 span { display: block; overflow: hidden; }
+.close h2 span > b { display: block; font-weight: 800; }
+.close p { margin-top: clamp(20px, 3vw, 36px); max-width: 52ch; color: oklch(80% 0.008 95); }
+.close-rule { margin-top: clamp(36px, 6vw, 72px); height: 1px; background: oklch(100% 0 0 / 0.22); transform-origin: 100% 50%; }
+.close-foot { padding-block: 20px 44px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--mono); font-size: 0.68rem; color: oklch(72% 0.01 95); }
+.close a { color: inherit; }
+
+@supports ((animation-timeline: view()) and (view-timeline: --close block)) {
+  .close h2 span > b { animation: close-up linear both; animation-timeline: --close; animation-range: entry 10% cover 60%; }
+  .close-rule { animation: close-rule linear both; animation-timeline: --close; animation-range: entry 30% cover 80%; }
+}
+@keyframes close-up { from { translate: 0 105%; } to { translate: 0 0; } }
+@keyframes close-rule { from { scale: 0 1; } to { scale: 1 1; } }
+
+/* ---------- peramban tanpa animasi gulir: buka semua yang terlipat ---------- */
+
+@supports not ((animation-timeline: view()) and (view-timeline: --pin block)) {
+  .pin { height: auto; }
+  .pin-in { position: static; height: auto; overflow: visible; display: block; padding-block: 12px; }
+  .track { flex-wrap: wrap; width: auto; row-gap: 18px; }
+  .track figure { width: min(460px, 100%); }
+  .pin-bar, .pin-count { display: none; }
+}
+
+@supports not ((animation-timeline: view()) and (view-timeline: --pin2 block)) {
+  .pin2 { height: auto; }
+  .pin2-in { position: static; height: auto; display: block; padding-block: clamp(32px, 6vw, 64px); }
+}
+
+/* ---------- tenang: matikan semua ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .progress { scale: 1 1; }
+  .hero-line > span, .hero-eyebrow i, .hero-sub,
+  .slat, .slats img, .type-line > span, .type-word, .type-rule,
+  .breath > img, .breath-shine, .breath-cap, .breath-edge,
+  .tape-track--a, .tape-track--b, .track, .track figure > img, .pin-bar span,
+  .plan path, .plan-head, .spot::before, .spot h3, .spot p, .spot-meta,
+  .reel, .close h2 span > b, .close-rule { animation: none !important; }
+  .btn, .btn::before, .btn i::before, .btn i::after,
+  .zoom img, .zoom::after, .zoom figcaption { transition: none !important; }
+  .slat { translate: 0 -101%; }
+  .breath-cap { translate: 0 0; }
+  .zoom figcaption { translate: 0 0; }
+  .pin { height: auto; }
+  .pin-in { position: static; height: auto; overflow: visible; display: block; padding-block: 12px; }
+  .track { flex-wrap: wrap; width: auto; row-gap: 18px; }
+  .track figure { width: min(460px, 100%); }
+  .pin-bar, .pin-count { display: none; }
+  .pin2 { height: auto; }
+  .pin2-in { position: static; height: auto; display: block; padding-block: clamp(32px, 6vw, 64px); }
+  .reel-window { height: auto; overflow: visible; }
+}
+
+@media (max-width: 640px) {
+  .spec-head { grid-template-columns: 1fr; }
+  .spec-head b { padding-top: 0; }
+  .spec-head p { grid-column: 1; }
+  .pin { height: 240vh; }
+  .pin2 { height: 200vh; }
+}
+
+@media (max-width: 620px) {
+  .top p { display: none; }
+  .top-in .back + .back { display: none; }
+}

@@ -28,6 +28,41 @@ Selain dua itu, semuanya boleh ditawar.
 - Boleh berbeda antar arah: huruf, warna, bentuk sudut, irama jarak, jenis gerak.
   Keseragaman bukan tujuan.
 
+## Gerak: jangan sekali lapis
+
+Kegagalan yang paling sering terjadi di repo ini bukan soal rupa, tapi soal gerak.
+Dua belas arah pertama hampir semuanya bergerak dengan cara yang sama: satu
+properti (`opacity`), satu jarak (12px), satu kurva (`ease-out`), satu durasi.
+Hasilnya rapi tapi datar. Aturan di bawah ditulis supaya itu tidak terulang.
+
+- **Satu gerakan = minimal tiga hal berubah, dengan kecepatan berbeda.** Bingkai
+  diam, foto mengecil 1,32× → 1, keterangan naik dari bawah, garis tumbuh. Kalau
+  hanya satu properti yang berubah, itu belum gerakan, itu kedipan.
+- **Jangan satu kurva.** `ease-out` untuk segalanya menghasilkan fade-up
+  korporat. Pakai pegas (`linear()` yang melewati 1 lalu mengendap) untuk benda
+  yang terasa punya massa, dan `steps()` untuk benda yang terasa mekanis.
+- **Durasi harus berbeda-beda.** 180–300 ms untuk UI, 700–1200 ms untuk benda
+  besar, 0 untuk yang tidak perlu bergerak. Kalau semuanya 700 ms, tidak ada
+  yang terasa berat.
+- **Utamakan yang dikendalikan gulir, bukan sekali jalan.** `animation-timeline`
+  membuat gerakan bisa dimundurkan dan ditahan. Gerakan sekali jalan hanya
+  terlihat sekali; gerakan yang mengikuti gulir terlihat sepanjang halaman.
+- **Beri nama timeline di pembungkusnya** (`view-timeline: --x block`) dan rujuk
+  dari anak-anaknya. Lebih tahan daripada `animation-timeline: view()` di tiap
+  elemen, terutama untuk isi SVG dan elemen `position: sticky`.
+- **Keadaan dasar = keadaan selesai.** Tanpa `@supports`, tanpa animasi gulir,
+  atau dengan `prefers-reduced-motion`, halaman harus tetap terbaca utuh.
+  Jangan pernah menyembunyikan isi dan berharap animasinya jalan.
+- Contoh yang bisa ditiru ada di `/gerak/` (halaman, bukan arah desain). Ambil
+  dari sana, jangan bikin pola baru yang lebih miskin.
+
+## Memeriksa gerak
+
+`npm run audit <url>` menghitung berapa animasi gulir yang benar-benar aktif.
+Halaman yang geraknya serius punya puluhan; halaman yang cuma fade-up punya
+hitungan transisi kecil. Angka itu bukan nilai mutu, tapi kalau angkanya kecil
+untuk sebuah halaman yang katanya "bergerak", berarti belum ada apa-apa.
+
 ## Verifikasi: untuk kebenaran, bukan selera
 
 Yang wajib dicek sebelum push:
@@ -43,9 +78,9 @@ Pemeriksaan dipakai untuk menangkap kerusakan, bukan untuk menilai rasa.
 
 ## Menambah arah desain
 
-Huruf yang sudah dipakai: X, Y, Z, W, V, U. Arah berikutnya pakai huruf baru,
-lengkapi tiga halaman (beranda, studi kasus, hitung), daftarkan di
-`src/pages/index.astro` dan `public/review.js`, dan buat pratinjau
+Huruf yang sudah dipakai: X, Y, Z, W, V, U, T, K, P, E, B, L. Arah berikutnya
+pakai huruf baru, lengkapi tiga halaman (beranda, studi kasus, hitung), daftarkan
+di `src/pages/index.astro` dan `public/review.js`, dan buat pratinjau
 `public/previews/<huruf>.jpg`.
 
 ## Bahasa

@@ -1,0 +1,299 @@
+---
+import '../styles/gerak.css';
+
+const judul = 'Gerak — sepuluh contoh animasi DIVHENCY';
+const deskripsi = 'Sepuluh gerakan yang dikendalikan posisi gulir: tirai, tipografi, lapisan gambar, rel berpin, angka bergulir, garis tergambar, sorotan.';
+
+const slats = [0, 1, 2, 3, 4, 5, 6, 7];
+
+const odo = [
+  { d: 1, range: 'entry 6% entry 46%' },
+  { d: 9, range: 'entry 12% entry 54%' },
+  { d: 9, range: 'entry 18% entry 62%' },
+  { d: 8, range: 'entry 24% entry 70%' }
+];
+
+const reels = [
+  'Booth yang orang ingat',
+  'Panggung yang mengarahkan mata',
+  'Interior yang dipakai harian',
+  'Bangunan yang selesai tepat waktu'
+];
+
+const railtrack = [
+  { src: '/assets/hero.jpg', w: 771, h: 404, t: 'RUPS Gozco', v: 'Grand Hyatt Jakarta' },
+  { src: '/assets/booth.jpg', w: 769, h: 400, t: 'Booth Hydro', v: 'JIExpo' },
+  { src: '/assets/stage.jpg', w: 800, h: 533, t: 'Panggung & dekorasi', v: 'PRJ' },
+  { src: '/assets/cafe.jpg', w: 771, h: 405, t: 'Interior kafe', v: 'Jakarta Selatan' },
+  { src: '/assets/chandelier.jpg', w: 800, h: 533, t: 'Lampu & langit-langit', v: 'Jakarta' }
+];
+---
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{judul}</title>
+  <meta name="description" content={deskripsi}>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f6f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/">DIVHENCY</a>
+    <a class="back" href="/">← daftar desain</a>
+    <a class="back" href="/lab/">komponen</a>
+    <p>10 gerakan · ikut gulir</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-eyebrow"><span>Gerak</span><i></i><span>Sepuluh</span></div>
+    <h1>
+      <span class="hero-line"><span>Halaman yang</span></span>
+      <span class="hero-line"><span><em>bergerak</em> saat</span></span>
+      <span class="hero-line"><span>kamu menggulir.</span></span>
+    </h1>
+    <p class="hero-sub">Semua gerakan di halaman ini dikendalikan posisi gulir, bukan waktu. Berhenti menggulir, geraknya berhenti. Geser ke atas, geraknya mundur. Coba balik ke atas setelah sampai bawah.</p>
+  </section>
+
+  <!-- 01 -->
+  <section class="wrap spec">
+    <div class="spec-head">
+      <b>01</b>
+      <h2>Tirai delapan</h2>
+      <p>Delapan panel terbuka bergantian. Fotonya mengecil pelan di belakang. Dua lapisan, dua kecepatan.</p>
+    </div>
+    <div class="stage">
+      <div class="slats">
+        <img src="/assets/booth.jpg" alt="Booth pameran Hydro di JIExpo" width="769" height="400">
+        {slats.map((i) => (
+          <span class="slat" style={`--i:${i}; animation-range: entry ${4 + i * 3}% cover ${40 + i * 4}%`} aria-hidden="true"></span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="wrap spec">
+    <div class="spec-head">
+      <b>02</b>
+      <h2>Tipografi terbelah</h2>
+      <p>Tiap baris punya tirai sendiri. Tiga kata terakhir masuk satu per satu, tidak bersamaan. Garis merah tumbuh dari kiri.</p>
+    </div>
+    <div class="stage">
+      <div class="type">
+        <div class="type-line"><span style="animation-range: entry 4% cover 48%"><span class="type-word" style="animation-range: entry 4% cover 46%">Kami membangun</span></span></div>
+        <div class="type-line"><span style="animation-range: entry 11% cover 55%"><span class="type-word" style="animation-range: entry 12% cover 54%">ruang yang</span></span></div>
+        <div class="type-line"><span style="animation-range: entry 18% cover 62%"><em><span class="type-word" style="animation-range: entry 18% cover 58%">dilihat</span></em> <span class="type-word" style="animation-range: entry 23% cover 63%">orang</span> <span class="type-word" style="animation-range: entry 28% cover 68%">lama.</span></span></div>
+        <div class="type-rule"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="wrap spec">
+    <div class="spec-head">
+      <b>03</b>
+      <h2>Gambar bernapas</h2>
+      <p>Empat lapisan bergerak sekaligus: foto mengecil dari 1,32×, cahaya menyapu, keterangan naik dari bawah, garis merah tumbuh vertikal. Semua dengan jangkauan berbeda.</p>
+    </div>
+    <div class="stage">
+      <div class="breath">
+        <img src="/assets/hero.jpg" alt="Panggung RUPS Gozco di Grand Hyatt Jakarta" width="771" height="404">
+        <span class="breath-shine" aria-hidden="true"></span>
+        <span class="breath-edge" aria-hidden="true"></span>
+        <div class="breath-cap">
+          <b>RUPS Gozco Plantations</b>
+          <span>Grand Hyatt Jakarta · panggung</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="wrap spec">
+    <div class="spec-head">
+      <b>04</b>
+      <h2>Pita tergulir</h2>
+      <p>Dua baris teks bergerak ke arah berlawanan, kecepatannya mengikuti gulir. Bukan pita berjalan tanpa henti — berhenti saat kamu berhenti.</p>
+    </div>
+    <div class="stage" style="border:0;background:none">
+      <div class="tape">
+        <div class="tape-track tape-track--a" aria-hidden="true">
+          <span>Booth</span><span>Panggung</span><span>Interior</span><span>Custom</span><span>Booth</span><span>Panggung</span><span>Interior</span><span>Custom</span>
+        </div>
+      </div>
+      <div class="tape" style="margin-top:4px">
+        <div class="tape-track tape-track--b" aria-hidden="true">
+          <span>Sejak 1998</span><span>Jakarta</span><span>Workshop Tebet</span><span>Sejak 1998</span><span>Jakarta</span><span>Workshop Tebet</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="spec">
+    <div class="wrap">
+      <div class="spec-head">
+        <b>05</b>
+        <h2>Rel berpin</h2>
+        <p>Bagian ini dipaku di layar selama tiga tinggi layar. Galeri lewat ke samping, miring sedikit di awal lalu tegak, dan warna fotonya pulih sambil lewat.</p>
+      </div>
+    </div>
+    <div class="pin">
+      <div class="pin-in">
+        <div class="track">
+          {railtrack.map((f) => (
+            <figure>
+              <img src={f.src} alt={f.t} width={f.w} height={f.h} loading="lazy">
+              <figcaption><span>{f.t}</span><span>{f.v}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="pin-count">01 — 05</div>
+        <div class="pin-bar" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="wrap spec">
+    <div class="spec-head">
+      <b>06</b>
+      <h2>Angka bergulir</h2>
+      <p>Tiap angka punya roda sendiri. Berhenti di urutan yang berbeda, jadi terlihat seperti mesin yang mengunci satu per satu.</p>
+    </div>
+    <div class="stage">
+      <div class="odo-row">
+        <div>
+          <p class="mono" style="margin-bottom:8px">Berdiri</p>
+          <div class="odo-plain">1998</div>
+          <div class="odo" aria-hidden="true">
+            {odo.map((o) => (
+              <div class="odo-col">
+                <ul style={`--d:${o.d}; animation-range: ${o.range}`}>
+                  {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <li>{n}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p class="odo-note">Angkanya tidak berubah.<br>Yang bergulir hanya cara melihatnya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="wrap spec">
+    <div class="spec-head">
+      <b>07</b>
+      <h2>Garis tergambar</h2>
+      <p>Denah digambar urutan demi urutan, sementara kepala plotter menyapu dari kiri ke kanan. Contoh denah, bukan gambar proyek.</p>
+    </div>
+    <div class="stage">
+      <div class="plan-wrap">
+        <svg class="plan" viewBox="0 0 400 260" role="img" aria-label="Contoh denah booth pameran">
+          <path pathLength="100" style="animation-range: entry 2% cover 46%" d="M24 24 H376 V236 H24 Z"></path>
+          <path pathLength="100" style="animation-range: entry 10% cover 54%" d="M232 24 V236"></path>
+          <path pathLength="100" style="animation-range: entry 16% cover 60%" d="M24 152 H232"></path>
+          <path pathLength="100" style="animation-range: entry 22% cover 66%" d="M292 24 V104"></path>
+          <path pathLength="100" style="animation-range: entry 26% cover 70%" d="M292 156 V236"></path>
+          <path pathLength="100" class="thin" style="animation-range: entry 32% cover 76%" d="M56 56 H120 V96 H56 Z"></path>
+          <path pathLength="100" class="thin" style="animation-range: entry 38% cover 82%" d="M160 176 H208 V212 H160 Z"></path>
+          <path pathLength="100" class="thin" style="animation-range: entry 44% cover 88%" d="M312 40 H360 V96 H312 Z"></path>
+        </svg>
+        <div class="plan-head" aria-hidden="true"><b></b><i></i></div>
+        <p class="mono" style="position:absolute;right:clamp(18px,3vw,40px);bottom:clamp(10px,2vw,18px)">CONTOH DENAH · BUKAN GAMBAR PROYEK</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="wrap spec">
+    <div class="spec-head">
+      <b>08</b>
+      <h2>Sorotan menyapu</h2>
+      <p>Cahaya bergerak melintasi bagian gelap mengikuti gulir. Judul dan keterangan masuk di waktu berbeda, jadi mata dibimbing, bukan dijejali.</p>
+    </div>
+    <div class="stage noir">
+      <div class="spot">
+        <h3>Panggung yang mengarahkan mata ke satu titik.</h3>
+        <p>Panggung simetris, backdrop lebar, pencahayaan hangat. Kami mengerjakan struktur, tata cahaya, dan finishing di workshop sendiri.</p>
+        <div class="spot-meta">
+          <div>Berdiri<b>1998</b></div>
+          <div>Workshop<b>Tebet, Jakarta Selatan</b></div>
+          <div>Telepon<b>0813-11-2000-20</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="spec">
+    <div class="wrap">
+      <div class="spec-head">
+        <b>09</b>
+        <h2>Kata berganti</h2>
+        <p>Empat baris berganti satu per satu seperti papan keberangkatan, bukan meluncur halus. Bagian ini juga dipaku dua tinggi layar.</p>
+      </div>
+    </div>
+    <div class="pin2">
+      <div class="pin2-in">
+        <p class="reel-tag">yang kami bangun</p>
+        <div class="reel-window">
+          <div class="reel">
+            {reels.map((r, i) => (
+              <div class="reel-line"><b>0{i + 1}</b>{r}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="wrap spec">
+    <div class="spec-head">
+      <b>10</b>
+      <h2>Tombol dan gambar saat disentuh</h2>
+      <p>Gerak pendek tapi berlapis: isi tombol naik dari bawah dengan mental balik, sudutnya membulat jadi kotak, panah keluar dan panah baru masuk. Arahkan kursor ke foto.</p>
+    </div>
+    <div class="stage">
+      <div class="btn-stage">
+        <a class="btn" href="https://wa.me/6281311200020?text=Halo%20DIVHENCY%2C%20saya%20mau%20tanya%20soal%20desain%20dan%20bangun."><span>Hubungi kami</span><i aria-hidden="true"></i></a>
+        <figure class="zoom">
+          <img src="/assets/cafe.jpg" alt="Interior kafe di Jakarta Selatan" width="771" height="405">
+          <figcaption>Interior kafe · Jakarta Selatan</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="close">
+  <div class="close-in">
+    <h2>
+      <span><b>Sekarang</b></span>
+      <span><b>pilih yang</b></span>
+      <span><b>paling pas.</b></span>
+    </h2>
+    <p>Sepuluh gerakan ini bisa dipindahkan ke desain mana pun tanpa mengubah isinya. Yang berubah hanya cara halaman memperkenalkan diri.</p>
+    <div class="close-rule" aria-hidden="true"></div>
+  </div>
+  <div class="wrap close-foot">
+    <p><a href="/">← daftar dua belas desain</a></p>
+    <p><a href="/lab/">komponen antarmuka</a></p>
+    <p>DIVHENCY · Design &amp; Build · Jakarta</p>
+  </div>
+</footer>
+</body>
+</html>
