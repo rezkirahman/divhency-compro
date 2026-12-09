@@ -1,0 +1,199 @@
+---
+import '../styles/lab.css';
+const judul = 'Eksplorasi komponen — DIVHENCY';
+const deskripsi = 'Sepuluh komponen antarmuka yang belum dipakai di sebelas arah desain DIVHENCY.';
+---
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{judul}</title>
+  <meta name="description" content={deskripsi}>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f5f0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/">DIVHENCY</a>
+    <a class="back" href="/">← daftar desain</a>
+    <p>10 komponen · belum dipakai</p>
+  </div>
+</header>
+
+<main>
+  <section class="wrap lead">
+    <h1>Sepuluh komponen yang belum pernah dipakai.</h1>
+    <p>Semua desain sebelumnya memakai kosakata yang sama: hero, grid kartu, daftar baris, form, akordeon. Ini komponen lain yang bisa dipakai untuk menyusun halaman. Belum ada yang masuk ke desain mana pun.</p>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>01</b><h2>Bandingkan</h2><p>dua foto, satu garis geser</p></div>
+    <div class="stage">
+      <div class="cmp">
+        <img src="/assets/cafe.jpg" alt="Sebelum" width="771" height="405">
+        <img class="after" src="/assets/interior.jpg" alt="Sesudah" width="800" height="533">
+        <span class="handle"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Geser pembanding">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>02</b><h2>Kartu bertumpuk</h2><p>kartu menumpuk saat digulir</p></div>
+    <div class="stage">
+      <div class="stack">
+        <div class="card"><img src="/assets/booth.jpg" alt="" width="769" height="400"><div><h3>Booth Hydro</h3><p style="color:var(--ink-2);font-size:.9rem">Jakarta · booth pameran</p></div></div>
+        <div class="card"><img src="/assets/cafe.jpg" alt="" width="771" height="405"><div><h3>Interior kafe</h3><p style="color:var(--ink-2);font-size:.9rem">Jakarta · interior</p></div></div>
+        <div class="card"><img src="/assets/hero.jpg" alt="" width="771" height="404"><div><h3>RUPS Gozco</h3><p style="color:var(--ink-2);font-size:.9rem">Grand Hyatt Jakarta · panggung</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>03</b><h2>Galeri gulir samping</h2><p>geser ke kanan</p></div>
+    <div class="stage">
+      <div class="rail">
+        <figure><img src="/assets/booth.jpg" alt="" width="769" height="400"><figcaption>Booth Hydro</figcaption></figure>
+        <figure><img src="/assets/stage.jpg" alt="" width="800" height="533"><figcaption>Panggung &amp; dekorasi</figcaption></figure>
+        <figure><img src="/assets/cafe.jpg" alt="" width="771" height="405"><figcaption>Interior kafe</figcaption></figure>
+        <figure><img src="/assets/interior.jpg" alt="" width="800" height="533"><figcaption>Rumah tinggal</figcaption></figure>
+        <figure><img src="/assets/hero.jpg" alt="" width="771" height="404"><figcaption>RUPS Gozco</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>04</b><h2>Tab dengan gambar</h2><p>klik tab, gambar berganti</p></div>
+    <div class="stage">
+      <div class="tabs">
+        <input type="radio" name="tab" id="t1" checked>
+        <input type="radio" name="tab" id="t2">
+        <input type="radio" name="tab" id="t3">
+        <div class="tab-labels">
+          <label for="t1">Booth</label><label for="t2">Panggung</label><label for="t3">Interior</label>
+        </div>
+        <div class="tab-panels">
+          <img data-t="1" src="/assets/booth.jpg" alt="" width="769" height="400">
+          <img data-t="2" src="/assets/stage.jpg" alt="" width="800" height="533">
+          <img data-t="3" src="/assets/cafe.jpg" alt="" width="771" height="405">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>05</b><h2>Kalkulator bertahap</h2><p>satu pertanyaan per layar</p></div>
+    <div class="stage">
+      <div class="step-form" style="position:relative">
+        <input type="radio" name="step" id="s1" checked>
+        <input type="radio" name="step" id="s2">
+        <input type="radio" name="step" id="s3">
+        <div class="step-bar"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+        <div class="step-panel p1"><p style="font-family:var(--mono);font-size:.7rem;color:var(--muted)">LANGKAH 1 DARI 3</p><h3 style="margin-top:8px">Pekerjaan apa?</h3><p style="margin-top:6px;color:var(--ink-2)">Booth, panggung, atau interior.</p></div>
+        <div class="step-panel p2"><p style="font-family:var(--mono);font-size:.7rem;color:var(--muted)">LANGKAH 2 DARI 3</p><h3 style="margin-top:8px">Berapa luasnya?</h3><p style="margin-top:6px;color:var(--ink-2)">6 sampai 200 meter persegi.</p></div>
+        <div class="step-panel p3"><p style="font-family:var(--mono);font-size:.7rem;color:var(--muted)">LANGKAH 3 DARI 3</p><h3 style="margin-top:8px">Di kota mana?</h3><p style="margin-top:6px;color:var(--ink-2)">Jakarta sampai luar Jawa.</p></div>
+        <div class="step-nav"><label for="s1">1</label><label for="s2">2</label><label for="s3">3</label></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>06</b><h2>Akordeon bergambar</h2><p>buka, gambar muncul</p></div>
+    <div class="stage accordion">
+      <details open>
+        <summary>Panggung dan backdrop</summary>
+        <img src="/assets/hero.jpg" alt="" width="771" height="404">
+        <p style="color:var(--ink-2)">Panggung simetris, backdrop lebar, pencahayaan hangat.</p>
+      </details>
+      <details>
+        <summary>Booth pameran</summary>
+        <img src="/assets/booth.jpg" alt="" width="769" height="400">
+        <p style="color:var(--ink-2)">Struktur, finishing, listrik, instalasi.</p>
+      </details>
+      <details>
+        <summary>Interior</summary>
+        <img src="/assets/cafe.jpg" alt="" width="771" height="405">
+        <p style="color:var(--ink-2)">Fit-out kafe, kantor, retail, dan rumah.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>07</b><h2>Pita berjalan</h2><p>teks bergerak, berhenti saat disentuh</p></div>
+    <div class="stage" style="padding:0;border:0;background:none">
+      <div class="tape">
+        <div class="tape-track"><span>Booth</span><span>Panggung</span><span>Interior</span><span>Custom</span><span>Booth</span><span>Panggung</span><span>Interior</span><span>Custom</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>08</b><h2>Masonry</h2><p>foto berbagai tinggi, rapat</p></div>
+    <div class="stage">
+      <div class="masonry">
+        <img src="/assets/hero.jpg" alt="" width="771" height="404">
+        <img src="/assets/cafe.jpg" alt="" width="771" height="405">
+        <img src="/assets/stage.jpg" alt="" width="800" height="533">
+        <img src="/assets/booth.jpg" alt="" width="769" height="400">
+        <img src="/assets/interior.jpg" alt="" width="800" height="533">
+        <img src="/assets/chandelier.jpg" alt="" width="800" height="533">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>09</b><h2>Belah dua saat hover</h2><p>bagian yang disentuh melebar</p></div>
+    <div class="stage">
+      <div class="split">
+        <figure><img src="/assets/booth.jpg" alt="" width="769" height="400"><figcaption>Booth</figcaption></figure>
+        <figure><img src="/assets/stage.jpg" alt="" width="800" height="533"><figcaption>Panggung</figcaption></figure>
+        <figure><img src="/assets/cafe.jpg" alt="" width="771" height="405"><figcaption>Interior</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spec">
+    <div class="spec-head"><b>10</b><h2>Tabel kepala menempel</h2><p>kepala tabel tidak ikut tergulir</p></div>
+    <div class="stage">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Pekerjaan</th><th>Ukuran</th><th>Estimasi</th></tr></thead>
+          <tbody>
+            <tr><td>Booth modular</td><td>9 m²</td><td>Rp 15 – 20,5 jt</td></tr>
+            <tr><td>Booth custom</td><td>36 m²</td><td>Rp 60,5 – 82 jt</td></tr>
+            <tr><td>Panggung &amp; backdrop</td><td>18 × 9 m</td><td>Rp 163 – 221 jt</td></tr>
+            <tr><td>Fit-out kafe</td><td>45 m²</td><td>Rp 91,8 – 124 jt</td></tr>
+            <tr><td>Fit-out kantor</td><td>220 m²</td><td>Rp 448 – 607 jt</td></tr>
+            <tr><td>Custom build</td><td>—</td><td>Minta penawaran</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><a href="/">← kembali ke daftar desain</a></p>
+</footer>
+
+<script is:inline>
+/* 01 · geser pembanding */
+document.querySelectorAll('.cmp input').forEach(function (input) {
+  var after = input.parentElement.querySelector('.after');
+  var handle = input.parentElement.querySelector('.handle');
+  function apply() {
+    var v = input.value + '%';
+    after.style.clipPath = 'inset(0 0 0 ' + v + ')';
+    handle.style.left = v;
+  }
+  input.addEventListener('input', apply);
+  apply();
+});
+</script>
+</body>
+</html>

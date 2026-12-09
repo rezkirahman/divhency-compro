@@ -1,0 +1,126 @@
+/* Eksplorasi komponen. Gaya netral supaya komponennya yang dinilai,
+   bukan bungkusnya. Kertas terang, tinta, satu aksen biru. */
+
+:root {
+  --paper: oklch(97.5% 0.006 95);
+  --paper-2: oklch(94% 0.008 95);
+  --ink: oklch(22% 0.012 260);
+  --ink-2: oklch(40% 0.01 260);
+  --muted: oklch(58% 0.01 260);
+  --line: oklch(22% 0.012 260 / 0.16);
+  --line-2: oklch(22% 0.012 260 / 0.34);
+  --accent: oklch(52% 0.16 255);
+  --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+[id] { scroll-margin-top: 80px; }
+
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 1180px; margin-inline: auto; padding: 12px clamp(16px, 4vw, 40px); display: flex; align-items: center; gap: 16px; }
+.brand { font-weight: 800; font-size: 1rem; text-decoration: none; letter-spacing: -0.03em; }
+.top p { margin-left: auto; font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+.back { font-size: 0.8rem; text-decoration: none; border-bottom: 1px solid var(--line-2); }
+
+.lead { padding-block: clamp(24px, 4vw, 48px); border-bottom: 1px solid var(--line-2); }
+.lead h1 { font-size: clamp(2rem, 1rem + 3.4vw, 3.6rem); max-width: 22ch; }
+.lead p { margin-top: 12px; max-width: 58ch; color: var(--ink-2); }
+
+.spec { padding-block: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--line); }
+.spec-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.spec-head b { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); font-weight: 500; }
+.spec-head h2 { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem); }
+.spec-head p { color: var(--muted); font-size: 0.86rem; margin-left: auto; }
+.stage { border: 1px solid var(--line-2); background: var(--paper-2); padding: clamp(12px, 2vw, 24px); }
+
+/* 01 bandingkan */
+.cmp { position: relative; overflow: clip; aspect-ratio: 16 / 9; user-select: none; }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cmp .after { clip-path: inset(0 0 0 50%); }
+.cmp .handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; pointer-events: none; }
+.cmp .handle::after { content: "↔"; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 34px; height: 34px; display: grid; place-items: center; background: #fff; color: #111; border-radius: 50%; font-size: 0.9rem; }
+.cmp input { position: absolute; inset: auto 0 0 0; width: 100%; margin: 0; opacity: 0; height: 100%; cursor: ew-resize; }
+
+/* 02 kartu bertumpuk */
+.stack { display: grid; gap: 12px; }
+.stack .card { position: sticky; top: 90px; border: 1px solid var(--line-2); background: var(--paper); padding: 12px; display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 14px; align-items: center; }
+.stack .card img { width: 140px; height: 92px; object-fit: cover; }
+
+/* 03 galeri gulir samping */
+.rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.rail figure { margin: 0; flex: 0 0 clamp(200px, 34vw, 320px); scroll-snap-align: start; }
+.rail img { aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line-2); }
+.rail figcaption { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); padding-top: 6px; }
+
+/* 04 tab dengan gambar */
+.tabs { display: grid; gap: 0; }
+.tabs input { position: absolute; opacity: 0; pointer-events: none; }
+.tab-labels { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line-2); padding-bottom: 10px; margin-bottom: 12px; }
+.tab-labels label { font-family: var(--mono); font-size: 0.72rem; padding: 6px 10px; border: 1px solid var(--line-2); cursor: pointer; }
+.tab-panels img { aspect-ratio: 16 / 9; object-fit: cover; display: none; }
+#t1:checked ~ .tab-labels label[for="t1"], #t2:checked ~ .tab-labels label[for="t2"], #t3:checked ~ .tab-labels label[for="t3"] { background: var(--ink); color: var(--paper); }
+#t1:checked ~ .tab-panels img[data-t="1"], #t2:checked ~ .tab-panels img[data-t="2"], #t3:checked ~ .tab-panels img[data-t="3"] { display: block; }
+
+/* 05 kalkulator bertahap */
+.step-form input { position: absolute; opacity: 0; pointer-events: none; }
+.step-bar { display: flex; gap: 6px; margin-bottom: 14px; }
+.step-bar span { flex: 1; height: 3px; background: var(--line-2); }
+.step-panel { display: none; }
+#s1:checked ~ .step-bar .s1, #s2:checked ~ .step-bar .s2, #s3:checked ~ .step-bar .s3 { background: var(--accent); }
+#s1:checked ~ .p1, #s2:checked ~ .p2, #s3:checked ~ .p3 { display: block; }
+.step-nav { display: flex; gap: 8px; margin-top: 14px; }
+.step-nav label { font-family: var(--mono); font-size: 0.72rem; padding: 8px 12px; border: 1px solid var(--ink); cursor: pointer; }
+.step-nav label:hover { background: var(--ink); color: var(--paper); }
+
+/* 06 akordeon bergambar */
+.accordion details { border-top: 1px solid var(--line-2); }
+.accordion details:last-child { border-bottom: 1px solid var(--line-2); }
+.accordion summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-weight: 600; }
+.accordion summary::-webkit-details-marker { display: none; }
+.accordion summary::after { content: "+"; font-family: var(--mono); color: var(--accent); }
+.accordion details[open] summary::after { content: "–"; }
+.accordion img { aspect-ratio: 21 / 9; object-fit: cover; margin-bottom: 10px; }
+
+/* 07 pita berjalan */
+.tape { overflow: clip; background: var(--ink); color: var(--paper); }
+.tape-track { display: flex; width: max-content; gap: 40px; padding: 12px 0; font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.4rem); white-space: nowrap; animation: tape 24s linear infinite; }
+.tape-track span { display: inline-flex; gap: 40px; }
+.tape-track span::after { content: "·"; color: var(--accent); }
+.tape:hover .tape-track { animation-play-state: paused; }
+@keyframes tape { to { transform: translateX(-50%); } }
+
+/* 08 masonry */
+.masonry { columns: 3; column-gap: 12px; }
+.masonry img { width: 100%; margin-bottom: 12px; border: 1px solid var(--line-2); break-inside: avoid; }
+
+/* 09 belah dua saat hover */
+.split { display: flex; gap: 4px; min-height: 260px; }
+.split figure { margin: 0; position: relative; overflow: clip; flex: 1; transition: flex 500ms var(--ease); }
+.split figure img { width: 100%; height: 100%; object-fit: cover; }
+.split figure:hover { flex: 2.4; }
+.split figcaption { position: absolute; left: 10px; bottom: 8px; color: #fff; font-family: var(--mono); font-size: 0.68rem; text-shadow: 0 1px 6px #000; }
+
+/* 10 tabel kepala menempel */
+.tbl-wrap { max-height: 260px; overflow: auto; border: 1px solid var(--line-2); }
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th, .tbl td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.tbl thead th { position: sticky; top: 0; background: var(--paper); font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+.foot { padding-block: 32px 56px; }
+.foot p { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .masonry { columns: 2; }
+  .stack .card { grid-template-columns: 88px minmax(0, 1fr); }
+  .split { min-height: 200px; }
+}
