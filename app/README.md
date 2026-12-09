@@ -135,6 +135,25 @@ di Astro tanpa membawa React. Yang diambil adalah polanya, ditulis ulang:
 Yang sengaja tidak dipakai: aurora, meteors, sparkles, vortex, bento grid, dan
 shader. Semua itu latar bergaya "produk AI" dan bertabrakan dengan aturan
 desain proyek ini.
+### Sidik gerak situs acuan
+
+Diukur dengan `npm run audit <url>` (membaca computed style setelah halaman
+dimuat), bukan dikira-kira:
+
+| Situs | Transisi mikro | Kemunculan elemen | Sticky | Animasi scroll CSS |
+|---|---|---|---|---|
+| adm Design & Build | 0.2s ease | 0.6s cubic-bezier(0.25, 1, 0.5, 1) | 3 | 0, memakai JS |
+| Aceternity UI (dokumentasi) | 0.15s dan 0.2s cubic-bezier(0.4, 0, 0.2, 1) | Framer Motion (JS) | 5 | 0 |
+| leonardo.ai | 200ms cubic-bezier(0.4, 0, 0.2, 1) dari DESIGN.md, situsnya memblokir peramban otomatis | idem | tidak terukur | tidak terukur |
+| X kita | 160-180ms cubic-bezier(0.4, 0, 0.2, 1) | timeline scroll | 1 | 26 |
+| W kita | 160-220ms cubic-bezier(0.4, 0, 0.2, 1) | timeline scroll | 1 | 31 |
+
+Temuan: ketiga acuan masih memunculkan elemen dengan JavaScript (Framer Motion
+atau interaksi Webflow), bukan animasi scroll CSS. Cara kita lebih ringan dan
+lebih baru, jadi tidak perlu dikejar. Yang memang tertinggal adalah kurva
+easing: kita memakai `ease` bawaan peramban, sedangkan acuan memakai kurva
+eksplisit. Sekarang semua arah memakai token `--ease-ui` dan `--ease-plate`
+yang nilainya diambil dari pengukuran di atas.
 Rujukan yang dipakai:
 
 - [Scroll entry and exit effects](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scroll-entry-exit-effects) — pola `animation-timeline: view()` dengan `@supports` dan fallback.

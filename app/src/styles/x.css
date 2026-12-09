@@ -3,6 +3,11 @@
    reveal scroll-driven native, tanpa JS scroll listener. */
 
 :root {
+  /* Kurva gerak, diukur dari situs acuan (bukan easing bawaan peramban):
+     --ease-ui    micro-interaksi; adm 0.2s, leonardo 200ms, Aceternity 150ms
+     --ease-plate masuknya gambar atau blok besar; kurva reveal adm 0.6s quint-out */
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-plate: cubic-bezier(0.25, 1, 0.5, 1);
   --paper: oklch(97.4% 0.006 95);
   --paper-2: oklch(94.2% 0.009 95);
   --ink: oklch(17% 0.008 90);
@@ -54,7 +59,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
   background: var(--ink); color: var(--paper);
   font-size: var(--text-s); font-weight: 600; font-variation-settings: "wdth" 100, "wght" 600;
   text-decoration: none; border: 1px solid var(--ink); border-radius: 0;
-  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui), transform 180ms var(--ease-ui);
 }
 .btn:hover { background: var(--ink-2); transform: translateY(-1px); }
 .btn:active { transform: none; }
@@ -65,7 +70,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
   font-size: var(--text-s); font-weight: 600;
   text-decoration: none; padding-block: 6px;
   border-bottom: 2px solid currentColor;
-  transition: border-color 160ms ease;
+  transition: border-color 160ms var(--ease-ui);
 }
 .link:hover { border-color: var(--signal-2); }
 
@@ -95,7 +100,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .nav nav { display: flex; gap: clamp(10px, 1.6vw, 24px); }
 .nav nav a {
   font-size: var(--text-s); font-weight: 500; text-decoration: none; color: var(--ink-2);
-  transition: color 160ms ease;
+  transition: color 160ms var(--ease-ui);
 }
 .nav nav a:hover { color: var(--ink); }
 
@@ -151,7 +156,7 @@ section { max-width: var(--container); margin-inline: auto; padding: var(--pad) 
 
 /* capability list */
 .caps-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
-.caps-list li { padding: 18px 18px 20px; background: var(--paper-2); display: flex; flex-direction: column; gap: 8px; min-height: 220px; transition: background-color 180ms ease; }
+.caps-list li { padding: 18px 18px 20px; background: var(--paper-2); display: flex; flex-direction: column; gap: 8px; min-height: 220px; transition: background-color 180ms var(--ease-ui); }
 .caps-list li:hover { background: color-mix(in oklab, var(--signal) 24%, var(--paper)); }
 .caps-list .num { font-size: var(--text-s); font-weight: 700; color: var(--muted); }
 .caps-list h3 { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.55rem); font-weight: 700; font-variation-settings: "wdth" 104, "wght" 700; letter-spacing: -0.02em; }
@@ -162,7 +167,7 @@ section { max-width: var(--container); margin-inline: auto; padding: var(--pad) 
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
 .card { margin: 0; grid-column: span 4; position: relative; display: flex; flex-direction: column; }
 .card--wide { grid-column: span 8; }
-.card img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; flex: 1 1 auto; min-height: 0; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), filter 420ms ease; }
+.card img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; flex: 1 1 auto; min-height: 0; transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), filter 420ms var(--ease-plate); }
 .card--wide img { aspect-ratio: 16 / 9; }
 .card a:hover img, .card:hover img { transform: scale(1.025); filter: saturate(1.05); }
 .card figcaption { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; font-size: var(--text-s); }

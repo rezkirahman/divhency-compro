@@ -3,6 +3,11 @@
    Instrument Serif untuk display, Instrument Sans untuk teks. Tanpa warna sinyal. */
 
 :root {
+  /* Kurva gerak, diukur dari situs acuan (bukan easing bawaan peramban):
+     --ease-ui    micro-interaksi; adm 0.2s, leonardo 200ms, Aceternity 150ms
+     --ease-plate masuknya gambar atau blok besar; kurva reveal adm 0.6s quint-out */
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-plate: cubic-bezier(0.25, 1, 0.5, 1);
   --ink: oklch(11.5% 0.012 250);
   --ink-2: oklch(17% 0.014 250);
   --bone: oklch(96% 0.006 90);
@@ -77,7 +82,7 @@ a { color: inherit; }
   border: 1px solid var(--bone); border-radius: 0;
   font-size: 0.86rem; font-weight: 500; letter-spacing: 0.02em; text-decoration: none;
   background: transparent; color: var(--bone);
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 180ms var(--ease-ui), color 180ms var(--ease-ui);
 }
 .cta:hover { background: var(--bone); color: var(--ink); }
 .cta--big { min-height: 60px; padding: 0 34px; font-size: 0.95rem; }
