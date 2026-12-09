@@ -312,3 +312,67 @@ input[type="range"] { width: 100%; accent-color: var(--ink); height: 26px; }
 @media (prefers-reduced-motion: reduce) {
   .card:hover, .chip:hover, .chip:active, .go:hover, .card:hover .price { transform: none; box-shadow: none; }
 }
+/* ── naik kelas: perlakuan gambar, lapisan detail, satu momen ── */
+
+/* 1. satu perlakuan gambar: seperti foto produk, bersih dan terang,
+   dengan garis tipis di dalam bingkai supaya tepinya tegas. */
+.thumb img,
+.detail-plate img,
+.detail-gallery img {
+  filter: saturate(1.05) contrast(1.04) brightness(1.01);
+  transition: scale 620ms var(--ease-plate), filter 420ms var(--ease-ui);
+}
+.thumb::after {
+  content: ""; position: absolute; inset: 8px; border: 1px solid oklch(100% 0 0 / 0.35);
+  pointer-events: none; opacity: 0; transition: opacity 260ms var(--ease-ui);
+}
+.card:hover .thumb::after { opacity: 1; }
+.card:hover .thumb img { scale: 1.035; filter: saturate(1.1) contrast(1.06); }
+
+/* 2. lapisan detail */
+.top nav a, .go, .footer a { position: relative; }
+.top nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px;
+  background: var(--ink); transform: scaleX(0); transform-origin: left;
+  transition: transform 180ms var(--ease-ui);
+}
+.top nav a:hover::after, .top nav a:focus-visible::after { transform: scaleX(1); }
+.go { transition: background-color 120ms linear, transform 160ms var(--ease-ui), padding 160ms var(--ease-ui); }
+.go::after { content: " ↗"; }
+.go:hover { transform: translateX(2px); }
+.tag { transition: rotate 180ms var(--ease-ui), background-color 120ms linear; }
+.card:hover .tag { rotate: -2deg; background: var(--ink); color: var(--acid); }
+.spec-table tbody tr, .compare tbody tr { transition: background-color 120ms linear; }
+.spec-table tbody tr:hover, .compare tbody tr:hover { background: oklch(86% 0.19 128 / 0.22); }
+
+/* 3. momen: satu barang ditampilkan selebar layar, seperti halaman katalog */
+.feature {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: stretch; border-block: 2px solid var(--line); background: var(--paper);
+}
+.feature-plate { overflow: clip; min-height: clamp(280px, 52vh, 520px); }
+.feature-plate img { width: 100%; height: 100%; object-fit: cover; }
+.feature-in {
+  padding: clamp(24px, 4vw, 56px) var(--gutter);
+  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  border-left: 2px solid var(--line);
+}
+.feature-in .kicker { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.feature-in h2 { font-size: clamp(1.9rem, 1rem + 3.4vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 0.98; }
+.feature-in .spec { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-2); padding: 0; }
+.feature-in .price { margin: 6px 0 0; font-size: clamp(1.4rem, 1rem + 1.6vw, 2.1rem); display: inline-block; }
+.feature-in .go { margin: 4px 0 0; align-self: flex-start; }
+
+@media (max-width: 860px) {
+  .feature { grid-template-columns: minmax(0, 1fr); }
+  .feature-in { border-left: 0; border-top: 2px solid var(--line); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .feature-plate img { animation: z-zoom linear both; animation-timeline: view(); animation-range: cover 0% cover 70%; }
+    @keyframes z-zoom { from { scale: 1.12; } to { scale: 1; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .thumb img, .feature-plate img { scale: none; }
+}

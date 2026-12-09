@@ -254,3 +254,74 @@ a { color: inherit; }
   .out-dark { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 24px; }
   .row-dark { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
+/* ── naik kelas: perlakuan gambar, lapisan detail, satu momen ── */
+
+/* 1. satu perlakuan gambar: nyaris monokrom, kontras tinggi, seperti film.
+   Foto arsip yang buram justru lebih enak dilihat kalau warnanya ditekan. */
+.frame img,
+.gallery-2 img,
+.plate img {
+  filter: saturate(0.42) contrast(1.16) brightness(0.86);
+  transition: filter 700ms var(--ease-plate), scale 1200ms var(--ease-plate);
+}
+.frame:hover img { filter: saturate(0.62) contrast(1.2) brightness(0.94); scale: 1.02; }
+
+/* vignette dan butir film, dipasang sekali untuk seluruh halaman */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 9998; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 46%, oklch(0% 0 0 / 0.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: cover, 160px 160px;
+  mix-blend-mode: soft-light; opacity: 0.55;
+}
+
+/* 2. lapisan detail */
+.bar nav a, .mail { position: relative; }
+.bar nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+  background: var(--bone); transform: scaleX(0); transform-origin: left;
+  transition: transform 260ms var(--ease-plate);
+}
+.bar nav a:hover::after, .bar nav a:focus-visible::after { transform: scaleX(1); }
+
+.cta { position: relative; overflow: clip; }
+.cta::before {
+  content: ""; position: absolute; inset: 0; background: var(--bone);
+  transform: translateY(101%); transition: transform 320ms var(--ease-plate);
+}
+.cta:hover::before { transform: translateY(0); }
+.cta:hover { color: var(--ink); }
+.cta:active { translate: 0 1px; }
+
+.frame-copy { transition: translate 600ms var(--ease-plate); }
+.frame:hover .frame-copy { translate: 0 -8px; }
+.frame-meta { transition: opacity 500ms var(--ease-ui); opacity: 0.6; }
+.frame:hover .frame-meta { opacity: 1; }
+
+/* 3. momen: satu bingkai yang berganti foto saat digulir */
+.frame--seq { view-timeline: --seq block; }
+.frame--seq img + img { opacity: 0; }
+.frame--seq .seq-cap { display: flex; gap: 10px; margin-top: 14px; }
+.frame--seq .seq-cap span {
+  width: 26px; height: 2px; background: var(--rule); display: block; margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (view-timeline: --seq block)) {
+    @keyframes y-seq {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .frame--seq img { animation: y-seq linear both; animation-timeline: --seq; }
+    .frame--seq img:nth-of-type(1) { animation-range: cover 0% cover 36%; }
+    .frame--seq img:nth-of-type(2) { animation-range: cover 32% cover 68%; }
+    .frame--seq img:nth-of-type(3) { animation-range: cover 64% cover 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after { display: none; }
+  .frame--seq img + img { display: none; }
+}
