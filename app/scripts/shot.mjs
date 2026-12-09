@@ -83,7 +83,9 @@ try {
     });
 
   await send('Page.enable');
-  await sleep(1800);
+  // Jeda sebelum menangkap. Kecilkan lewat SHOT_DELAY untuk menangkap animasi
+  // pembuka saat masih berjalan.
+  await sleep(Number(process.env.SHOT_DELAY || 1800));
 
   // Peramban headless tidak bisa lebih sempit dari ~500px.
   // Lebar layar kecil harus dipaksa lewat DevTools.

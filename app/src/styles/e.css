@@ -63,10 +63,13 @@ a { color: inherit; }
 .hero-copy h1 { font-size: var(--h1); max-width: 16ch; }
 .hero-copy p { margin-top: 20px; max-width: 38ch; color: var(--ink-2); }
 .hero-copy .btn { margin-top: 28px; }
-.case { position: relative; margin: 0; }
-.case img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(0.85) contrast(1.02); }
+.case { position: relative; margin: 0; }.case img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(0.85) contrast(1.02); }
 .case::after { content: ""; position: absolute; inset: auto 8% -26px 8%; height: 26px; background: radial-gradient(50% 100% at 50% 0%, oklch(18% 0.004 250 / 0.16), transparent 70%); }
 .case figcaption { position: absolute; left: 0; bottom: -52px; }
+/* Hero etalase: foto mengisi tinggi kolom, bukan mengambang di tengah ruang
+   kosong. Ini yang membuat layar pertama punya bobot. */
+.hero .case { align-self: stretch; display: grid; }
+.hero .case img { aspect-ratio: auto; height: 100%; min-height: min(72svh, 680px); object-fit: cover; }
 
 /* ── indeks ── */
 .index { border-top: 1px solid var(--line); }
@@ -169,3 +172,17 @@ input[type="range"] { width: 100%; height: 20px; accent-color: var(--ink); }
   html { scroll-behavior: auto; }
   .case img { animation: none; }
 }
+
+/* Pembuka: lampu etalase dinyalakan. Kaca jendela terbuka dari bawah, keterangan
+   menyusul. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy h1 { animation: eo-rise 950ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both; }
+  .hero-copy p { animation: eo-fade 800ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both; }
+  .hero-copy .btn { animation: eo-fade 800ms cubic-bezier(0.16, 1, 0.3, 1) 320ms both; }
+  .hero .case { animation: eo-wipe 1000ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both; }
+  .hero .case .label { animation: eo-rise2 800ms cubic-bezier(0.16, 1, 0.3, 1) 520ms both; }
+}
+@keyframes eo-rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes eo-rise2 { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes eo-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes eo-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }

@@ -87,6 +87,21 @@ Aturan untuk sampul dan halaman mana pun yang dibuka pertama:
 - **Bar pemilih desain tidak dipasang di sampul.** Itu alat kerja, bukan bagian
   dari kesan pertama.
 
+## Berpikir untuk seluruh set
+
+Kesalahan yang sudah terjadi: satu halaman diperbaiki sampai bagus, sebelas
+lainnya ditinggal. Setiap kali ada perbaikan, tanya dulu: **apakah ini berlaku
+untuk semua arah?** Kalau ya, kerjakan untuk semuanya sekaligus.
+
+- Yang menyangkut chrome (bar pemilih, transisi antar halaman, penutup) ada di
+  `src/styles/review.css` karena berkas itu diimpor semua halaman. Taruh di sana,
+  jangan salin ke dua belas berkas.
+- Yang menyangkut satu dunia desain (pembuka, irama, warna) ditulis per berkas,
+  tapi harus dikerjakan untuk kedua belas berkas dalam satu putaran.
+- Periksa hasilnya sebagai satu set: `npm run shot` untuk tiap arah, lalu
+  `scripts/sheet-open.py` menyusunnya jadi satu lembar kontak. Satu lembar itu
+  yang menunjukkan mana yang tertinggal, bukan tangkapan layar satu halaman.
+
 ## Verifikasi: untuk kebenaran, bukan selera
 
 Yang wajib dicek sebelum push:

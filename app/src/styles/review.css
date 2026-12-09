@@ -22,21 +22,25 @@
   line-height: 1.3;
 }
 .reviewbar * { box-sizing: border-box; }
+/* Satu baris saja. Sebelumnya dua belas pilihan membungkus jadi tiga baris dan
+   menutupi 156-216px isi halaman di setiap halaman. */
 .rb-in {
   max-width: 1440px;
   margin-inline: auto;
-  padding: var(--space-xs, 8px) var(--space-md, 16px);
+  padding: 6px var(--space-md, 16px);
   display: flex;
   align-items: center;
-  gap: var(--space-md, 16px);
-  flex-wrap: wrap;
+  gap: var(--space-sm, 12px);
+  flex-wrap: nowrap;
 }
 .rb-title { margin: 0; font-size: 12px; color: var(--rb-muted); white-space: nowrap; }
-.rb-list { display: flex; gap: var(--space-2xs, 4px); flex-wrap: wrap; }
+.rb-list { display: flex; gap: var(--space-2xs, 4px); flex-wrap: nowrap; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.rb-list::-webkit-scrollbar { display: none; }
 .rb-list a {
   color: var(--rb-fg);
   text-decoration: none;
-  padding: var(--space-2xs, 4px) var(--space-sm, 12px);
+  padding: 5px 10px;
+  font-size: 12px;
   border: 1px solid var(--rb-line);
   white-space: nowrap;
 }
@@ -44,9 +48,9 @@
 .rb-list a[aria-current="true"] { background: var(--rb-fg); color: var(--rb-bg); border-color: var(--rb-fg); }
 .rb-list a:focus-visible, .rb-pick:focus-visible, .rb-home:focus-visible { outline: 2px solid var(--rb-hit); outline-offset: 2px; }
 .rb-list b { font-weight: 600; }
-.rb-list span { color: var(--rb-muted); margin-left: var(--space-2xs, 4px); }
+.rb-list span { display: none; }
 .rb-list a[aria-current="true"] span { color: var(--rb-active-ink); }
-.rb-home { color: var(--rb-muted); text-decoration: none; margin-left: auto; }
+.rb-home { color: var(--rb-muted); text-decoration: none; margin-left: auto; white-space: nowrap; }
 .rb-home:hover { color: var(--rb-fg); }
 .rb-pick {
   background: var(--rb-hit);
@@ -58,8 +62,7 @@
 }
 .rb-pick:hover { filter: brightness(1.08); }
 .rb-pick:active { filter: brightness(0.95); }
-body { padding-bottom: 156px; }
-@media (max-width: 1100px) { body { padding-bottom: 216px; } }
+body { padding-bottom: 54px; }
 @media (max-width: 720px) {
   .rb-in { gap: var(--space-xs, 8px); padding: var(--space-xs, 8px) var(--space-sm, 12px); }
   .rb-title, .rb-list span { display: none; }
@@ -67,6 +70,26 @@ body { padding-bottom: 156px; }
   .rb-home { margin-left: 0; }
   .rb-pick { margin-left: auto; }
 }
+/* Penutup. Setiap arah punya kaki halaman dengan kelas berbeda, jadi aturannya
+   ditaruh di berkas bersama ini supaya kedua belas arah dapat penutup yang sama
+   tanpa menyentuh dua belas berkas gaya. Sengaja pelan dan pendek: penutup
+   memang harus tenang, bukan menarik perhatian. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .foot,
+    .contact footer,
+    .foot-note {
+      animation: rb-close linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 62%;
+    }
+  }
+}
+@keyframes rb-close {
+  from { opacity: 0; translate: 0 24px; scale: 0.994; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+
 @media print {
   .reviewbar { display: none; }
   body { padding-bottom: 0; }

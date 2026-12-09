@@ -520,3 +520,20 @@ body::after {
   .measure-line { transform: none; }
   body::after { display: none; }
 }
+/* Pembuka: lembar diletakkan di meja. Batang kuning turun, judul naik, pelat
+   foto terbuka dari atas sambil gambarnya mengecil. */
+@media (prefers-reduced-motion: no-preference) {
+  .topbar { animation: xo-bar 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .hero-copy h1 { animation: xo-rise 1000ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
+  .hero-copy .lead { animation: xo-fade 800ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both; }
+  .hero-plate img {
+    animation:
+      xo-wipe 900ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both,
+      xo-zoom 1600ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+  }
+}
+@keyframes xo-bar { from { opacity: 0; translate: 0 -100%; } to { opacity: 1; translate: 0 0; } }
+@keyframes xo-rise { from { opacity: 0; translate: 0 20px; } to { opacity: 1; translate: 0 0; } }
+@keyframes xo-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes xo-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes xo-zoom { from { scale: 1.14; } to { scale: 1; } }

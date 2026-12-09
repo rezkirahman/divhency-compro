@@ -376,3 +376,17 @@ input[type="range"] { width: 100%; accent-color: var(--ink); height: 26px; }
 @media (prefers-reduced-motion: reduce) {
   .card:hover .thumb img, .feature-plate img { scale: none; }
 }
+/* Pembuka: katalog dibuka. Judul naik, saringan turun, foto sorotan menyapu
+   dari kiri. */
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1 { animation: zo-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both; }
+  .intro .sub { animation: zo-rise2 800ms cubic-bezier(0.16, 1, 0.3, 1) 170ms both; }
+  .intro .note { animation: zo-fade 800ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both; }
+  .filters { animation: zo-drop 700ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both; }
+  .feature-plate { animation: zo-wipe 900ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
+}
+@keyframes zo-rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes zo-rise2 { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes zo-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zo-drop { from { opacity: 0; translate: 0 -10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes zo-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
